@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NEXUS // Multi-Game Stats &amp; Showcase Hub (Valorant · Genshin · WuWa · NTE)</title>
+  <title>NEXUS // Multi-Game Stats &amp; Showcase Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
     <div class="dashboard-shell" id="dashboard-shell">
       <!-- Left Navigation Rail -->
       <aside class="left-rail" aria-label="Primary Navigation">
-        <button class="brand-logo" id="brand-reset" title="Reset to Overview">
+        <button class="brand-logo" id="brand-reset" title="Overview">
           <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
             <path d="M8 28V8L16.5 21.5L13 28H8Z" fill="#fff5f5"/>
             <path d="M28 8V28L19.5 14.5L23 8H28Z" fill="#ff6b63"/>
@@ -23,13 +23,10 @@
         </button>
 
         <nav class="rail-nav" aria-label="Game Views">
-          <button class="rail-btn is-active" data-nav="overview" title="Dashboard Overview">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
-          </button>
-          <button class="rail-btn" data-game-shortcut="valorant" title="Valorant Tracker">
+          <button class="rail-btn is-active" data-game-shortcut="valorant" title="Valorant">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M17.5 13h.01"/></svg>
           </button>
-          <button class="rail-btn" data-game-shortcut="genshin" title="Genshin Impact (Enka Showcase)">
+          <button class="rail-btn" data-game-shortcut="genshin" title="Genshin Impact (Enka)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
           </button>
           <button class="rail-btn" data-game-shortcut="wuwa" title="Wuthering Waves">
@@ -38,12 +35,12 @@
           <button class="rail-btn" data-game-shortcut="nte" title="NTE: Neverness to Everness">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
           </button>
-          <button class="rail-btn" id="open-full-stats-btn" title="Detailed Tracker / Enka Card">
+          <button class="rail-btn" id="open-full-stats-btn" title="Roster &amp; Build Inspector">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
           </button>
         </nav>
 
-        <button class="rail-add-btn" id="open-uid-modal-btn" title="Link UID / Edit Player Profile" aria-label="Link UID or Edit Profile">
+        <button class="rail-add-btn" id="open-uid-modal-btn" title="Link Account / Enter Stats" aria-label="Link Account or Enter Stats">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
         </button>
       </aside>
@@ -54,114 +51,102 @@
         <header class="topbar">
           <div class="greeting-block">
             <span class="greeting-prefix" id="greeting-prefix">Good evening,</span>
-            <button class="greeting-name-btn" id="edit-profile-trigger" title="Click to switch or edit player profile">
-              <span id="player-display-name">ABHISHEK</span>
-              <span class="uid-pill" id="active-uid-pill">#IND</span>
+            <button class="greeting-name-btn" id="edit-profile-trigger" title="Click to link your accounts and enter stats">
+              <span id="player-display-name">PLAYER</span>
+              <span class="uid-pill" id="active-uid-pill">Not Linked</span>
             </button>
           </div>
 
           <div class="topbar-actions">
             <div class="search-box">
               <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-              <input type="text" id="global-search" placeholder="Search character, weapon, UID..." aria-label="Search characters, weapons, or stats">
+              <input type="text" id="global-search" placeholder="Search agents, characters, roles..." aria-label="Search agents or characters">
               <button class="search-clear" id="search-clear-btn" hidden aria-label="Clear search">&times;</button>
             </div>
 
-            <button class="icon-circle-btn" id="sync-profile-btn" title="Edit / Sync Game UIDs" aria-label="Edit or Sync Game UIDs">
+            <button class="icon-circle-btn" id="sync-profile-btn" title="Link UID / Enter Your Stats" aria-label="Link UID or Enter Stats">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
             </button>
 
-            <button class="icon-circle-btn has-dot" id="alerts-btn" title="Season &amp; Patch Notifications" aria-label="Notifications">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <button class="icon-circle-btn has-dot" id="demo-toggle-btn" title="Preview Sample Data or Clear" aria-label="Preview Sample Data">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
             </button>
           </div>
         </header>
 
-        <!-- Content Grid: Center + Right Column -->
+        <!-- Content Grid -->
         <div class="content-columns">
           <!-- Center Column -->
           <section class="center-column">
-            <!-- Hero Featured Game Stats Card -->
-            <article class="hero-card" id="hero-card">
+            <!-- Hero Featured Game Card -->
+            <article class="hero-card" id="hero-card" data-theme="valorant">
               <div class="hero-bg-glow"></div>
               <div class="hero-dots" id="hero-dots" role="tablist" aria-label="Switch featured game"></div>
 
               <div class="hero-left">
                 <div class="hero-badges">
                   <span class="pill-badge pill-cream" id="hero-status-pill">
-                    <span class="flame-dot" aria-hidden="true">🔥</span>
-                    <span id="hero-badge-text">Live Rank</span>
+                    <span class="flame-dot" aria-hidden="true">●</span>
+                    <span id="hero-badge-text">Not Linked</span>
                   </span>
-                  <span class="platform-chip" id="hero-platform-1" title="Account Region / Server">AP</span>
-                  <span class="platform-chip" id="hero-platform-2" title="Season / Version">V25</span>
+                  <span class="platform-chip" id="hero-platform-1">—</span>
+                  <span class="platform-chip" id="hero-platform-2">—</span>
                 </div>
 
                 <h1 class="hero-title" id="hero-title">Valorant</h1>
-                <p class="hero-subtitle" id="hero-summary">
-                  Ascendant II (78 RR) · Peak Immortal I · 1.28 K/D · 26.4% Headshot across 142 ranked matches this Act.
-                </p>
+                <p class="hero-subtitle" id="hero-summary"></p>
 
-                <div class="hero-quick-stats" id="hero-quick-stats">
-                  <!-- Populated dynamically -->
-                </div>
+                <div class="hero-quick-stats" id="hero-quick-stats"></div>
 
                 <div class="hero-footer-row">
                   <div class="avatar-cluster" id="hero-avatar-cluster" aria-hidden="true"></div>
                   <button class="hero-cta-pill" id="hero-inspect-btn">
                     <span class="cta-icon-dot">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
                     </span>
-                    <span id="hero-cta-label">+53 Matches</span>
+                    <span id="hero-cta-label">Add Your Stats</span>
                   </button>
                 </div>
               </div>
 
-              <!-- Overlapping Hero Artwork (SVG stylized character breaking past top/right edge) -->
+              <!-- Overlapping Hero Artwork (Real Game Portraits + Styled Visual Fallback) -->
               <div class="hero-artwork" id="hero-artwork" aria-hidden="true"></div>
             </article>
 
-            <!-- Showcase Section (styled like "New Games" row) -->
+            <!-- Showcase Strip -->
             <section class="showcase-section">
               <div class="section-header">
-                <h2 id="showcase-heading">Agent &amp; Character Showcase</h2>
-                <button class="see-more-btn" id="see-more-showcase-btn">See More</button>
+                <h2 id="showcase-heading">Agents &amp; Visual Roster</h2>
+                <button class="see-more-btn" id="see-more-showcase-btn">View All</button>
               </div>
 
               <div class="showcase-strip-wrap">
-                <div class="showcase-strip" id="showcase-strip">
-                  <!-- Populated dynamically -->
-                </div>
-                <button class="strip-next-btn" id="strip-next-btn" aria-label="Next showcase card">
+                <div class="showcase-strip" id="showcase-strip"></div>
+                <button class="strip-next-btn" id="strip-next-btn" aria-label="Cycle showcase cards">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
                 </button>
               </div>
             </section>
 
-            <!-- Bottom Activity Banner (styled like "Last Downloads") -->
+            <!-- Bottom Activity Banner -->
             <section class="activity-section">
               <div class="section-header">
-                <h2 id="activity-heading">Recent Match &amp; Endgame Log</h2>
-                <button class="see-more-btn" id="see-more-activity-btn">See More</button>
+                <h2 id="activity-heading">Your Account &amp; Activity</h2>
+                <button class="see-more-btn" id="see-more-activity-btn">Edit / Import</button>
               </div>
 
-              <div class="activity-card" id="activity-card">
-                <!-- Populated dynamically -->
-              </div>
+              <div class="activity-card" id="activity-card"></div>
             </section>
           </section>
 
-          <!-- Right Column: Game Switcher + Your Statistic Ring -->
+          <!-- Right Column -->
           <aside class="right-column">
-            <!-- Stacked Game Cards -->
-            <div class="game-switcher-list" id="game-switcher-list" role="listbox" aria-label="Select Game Profile">
-              <!-- Populated dynamically -->
-            </div>
+            <div class="game-switcher-list" id="game-switcher-list" role="listbox" aria-label="Select Game"></div>
 
-            <!-- Your Statistic Card -->
             <section class="stats-card" aria-labelledby="stats-heading">
               <div class="stats-header">
                 <h2 id="stats-heading">Your Statistic</h2>
-                <button class="stats-arrow-btn" id="stats-breakdown-btn" title="Open Full Stats Breakdown" aria-label="Open Full Stats Breakdown">
+                <button class="stats-arrow-btn" id="stats-breakdown-btn" title="Edit Playtime &amp; Stats" aria-label="Edit Playtime and Stats">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                 </button>
               </div>
@@ -172,107 +157,128 @@
                 <div class="blob-layer blob-3"></div>
                 <div class="blob-center">
                   <span class="blob-caption" id="blob-caption">Total hours</span>
-                  <strong class="blob-value" id="total-hours-value">2,310h</strong>
-                  <span class="blob-sub" id="blob-sub-label">4 Active Games</span>
+                  <strong class="blob-value" id="total-hours-value">0h</strong>
+                  <span class="blob-sub" id="blob-sub-label">No accounts linked</span>
                 </div>
               </div>
 
-              <div class="mini-game-hours" id="mini-game-hours">
-                <!-- Populated dynamically -->
-              </div>
+              <div class="mini-game-hours" id="mini-game-hours"></div>
             </section>
           </aside>
         </div>
       </main>
 
-      <!-- Far-Right Squad & Online Friends Rail -->
-      <aside class="squad-rail" aria-label="Squad and Co-op Friends">
-        <button class="squad-self-avatar" id="squad-self-btn" title="Your Profile Status: Online">
+      <!-- Far-Right Squad Rail -->
+      <aside class="squad-rail" aria-label="Player Profile and Party">
+        <button class="squad-self-avatar" id="squad-self-btn" title="Your Profile (Click to edit)">
           <div class="avatar-svg" id="self-avatar-slot"></div>
-          <span class="status-dot online"></span>
+          <span class="status-dot" id="self-status-dot"></span>
         </button>
 
         <div class="squad-group-card">
-          <div class="squad-group-head" title="Party &amp; Co-op Friends">
+          <div class="squad-group-head" title="Linked Squad / Teammates">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </div>
-          <div class="squad-avatars" id="squad-friends-list">
-            <!-- Populated dynamically -->
-          </div>
+          <div class="squad-avatars" id="squad-friends-list"></div>
         </div>
 
         <div class="squad-group-card compact">
-          <div class="squad-group-head" title="Active Lobbies">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
-          </div>
-          <div class="squad-avatars" id="squad-lobbies-list">
-            <!-- Populated dynamically -->
-          </div>
+          <button class="squad-add-mini" id="squad-add-btn" title="Link Account / Load Demo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
         </div>
       </aside>
     </div>
   </div>
 
-  <!-- Enka / Tracker Character & Match Inspector Modal -->
+  <!-- Character / Build / Roster Inspector Modal -->
   <div class="modal-backdrop" id="inspector-modal" hidden>
     <div class="modal-panel inspector-panel" role="dialog" aria-modal="true" aria-labelledby="inspector-title">
       <div class="modal-header">
         <div>
-          <span class="modal-eyebrow" id="inspector-eyebrow">ENKA / TRACKER INSPECTOR</span>
-          <h2 id="inspector-title">Character &amp; Account Details</h2>
+          <span class="modal-eyebrow" id="inspector-eyebrow">ROSTER &amp; BUILD INSPECTOR</span>
+          <h2 id="inspector-title">Character Details</h2>
         </div>
         <button class="modal-close-btn" id="close-inspector-btn" aria-label="Close Inspector">&times;</button>
       </div>
-      <div class="modal-body" id="inspector-body">
-        <!-- Populated dynamically -->
-      </div>
+      <div class="modal-body" id="inspector-body"></div>
     </div>
   </div>
 
-  <!-- Profile / UID Setup Modal -->
+  <!-- Link Account / Enter Your Real Stats / Enka JSON Importer Modal -->
   <div class="modal-backdrop" id="profile-modal" hidden>
     <div class="modal-panel profile-panel" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
       <div class="modal-header">
         <div>
-          <span class="modal-eyebrow">PLAYER PROFILE &amp; GAME UIDS</span>
-          <h2 id="profile-modal-title">Link Your Game Accounts</h2>
+          <span class="modal-eyebrow">YOUR PROFILE · REAL DATA ONLY</span>
+          <h2 id="profile-modal-title">Link Accounts &amp; Enter Your Stats</h2>
         </div>
         <button class="modal-close-btn" id="close-profile-btn" aria-label="Close Profile Modal">&times;</button>
       </div>
+
       <form class="modal-body profile-form" id="profile-form">
+        <div class="info-callout">
+          No fake numbers are shown unless you enter your own details, import an Enka.Network JSON export, or choose <strong>Load Demo Data</strong>.
+        </div>
+
         <div class="form-grid">
           <label class="form-field">
-            <span>Display Name</span>
-            <input type="text" id="input-player-name" maxlength="24" required>
+            <span>Your Display Name</span>
+            <input type="text" id="input-player-name" placeholder="e.g. Abhishek">
           </label>
           <label class="form-field">
-            <span>Valorant Riot ID</span>
-            <input type="text" id="input-val-id" placeholder="Abhi#IND" required>
+            <span>Valorant Riot ID (Name#Tag)</span>
+            <input type="text" id="input-val-id" placeholder="e.g. Abhi#IND">
           </label>
+          <label class="form-field">
+            <span>Valorant Rank &amp; Server</span>
+            <input type="text" id="input-val-rank" placeholder="e.g. Gold 3 · AP">
+          </label>
+          <label class="form-field">
+            <span>Valorant K/D · HS% · Hours</span>
+            <input type="text" id="input-val-stats" placeholder="e.g. 1.18 K/D · 22% HS · 320h">
+          </label>
+
           <label class="form-field">
             <span>Genshin Impact UID (Enka)</span>
-            <input type="text" id="input-genshin-uid" placeholder="804192650" required>
+            <input type="text" id="input-genshin-uid" placeholder="e.g. 804192650">
           </label>
+          <label class="form-field">
+            <span>Genshin AR · Abyss · Hours</span>
+            <input type="text" id="input-genshin-stats" placeholder="e.g. AR 58 · 33★ · 410h">
+          </label>
+
           <label class="form-field">
             <span>Wuthering Waves UID</span>
-            <input type="text" id="input-wuwa-uid" placeholder="901482311" required>
+            <input type="text" id="input-wuwa-uid" placeholder="e.g. 901482311">
           </label>
+          <label class="form-field">
+            <span>WuWa Union Lv · ToA · Hours</span>
+            <input type="text" id="input-wuwa-stats" placeholder="e.g. UL 65 · 24/30 · 180h">
+          </label>
+
           <label class="form-field">
             <span>NTE (Neverness to Everness) UID</span>
-            <input type="text" id="input-nte-uid" placeholder="770194520" required>
+            <input type="text" id="input-nte-uid" placeholder="e.g. 770194520">
           </label>
           <label class="form-field">
-            <span>Preset Switcher</span>
-            <select id="preset-profile-select">
-              <option value="abhishek">Abhishek (Main · Ascendant / AR 60)</option>
-              <option value="nikitin">Nikitin (Demo · Radiant / C6 Whale)</option>
-              <option value="custom">Keep My Custom Inputs</option>
-            </select>
+            <span>NTE Rank · Hours</span>
+            <input type="text" id="input-nte-stats" placeholder="e.g. Lv 42 · Rank A · 95h">
           </label>
         </div>
+
+        <div class="enka-import-box">
+          <div class="enka-import-head">
+            <strong>Import Real Enka.Network Showcase JSON (Genshin)</strong>
+            <span class="enka-hint">Open <code>https://enka.network/api/uid/YOUR_UID/</code> in a tab and paste JSON below (direct browser fetch is blocked by Enka CORS).</span>
+          </div>
+          <textarea id="input-enka-json" rows="3" placeholder='Optional: Paste JSON from enka.network/api/uid/YOUR_UID/ to auto-populate real AR, nickname, Abyss floor, and showcased characters...'></textarea>
+        </div>
+
         <div class="form-actions">
-          <button type="button" class="btn-secondary" id="reset-profile-btn">Reset Defaults</button>
-          <button type="submit" class="btn-primary">Save &amp; Sync Hub</button>
+          <button type="button" class="btn-secondary" id="clear-all-data-btn">Clear My Data</button>
+          <button type="button" class="btn-secondary" id="load-demo-btn">Load Demo Data</button>
+          <button type="submit" class="btn-primary">Save My Stats</button>
         </div>
       </form>
     </div>

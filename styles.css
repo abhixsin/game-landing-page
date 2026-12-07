@@ -1,27 +1,21 @@
 :root {
   --backdrop-pink: #f8d8d5;
   --shell-bg: #45191e;
-  --shell-surface: #361216;
   --card-dark: #250c10;
-  --card-dark-2: #2d1014;
   --card-hover: #351419;
   --border-wine: rgba(255, 198, 194, 0.12);
-  --border-wine-strong: rgba(255, 198, 194, 0.22);
+  --border-wine-strong: rgba(255, 198, 194, 0.24);
 
   --coral: #e7534d;
   --coral-bright: #ff6961;
-  --coral-deep: #9c272c;
   --cream-pill: #f6e4b6;
   --cream-text: #271012;
-  --lavender: #9c88ff;
 
   --text-main: #fdf3f2;
   --text-soft: #d9b8b8;
   --text-muted: #9e7578;
 
   --radius-shell: 30px;
-  --radius-card: 22px;
-  --radius-sm: 16px;
   --shadow-shell: 0 30px 80px rgba(48, 12, 16, 0.45);
   --shadow-card: 0 16px 36px rgba(15, 4, 6, 0.35);
 }
@@ -45,7 +39,8 @@ body {
 
 button,
 input,
-select {
+select,
+textarea {
   font: inherit;
   color: inherit;
 }
@@ -79,7 +74,7 @@ button {
   position: relative;
 }
 
-/* ==================== Left Icon Rail ==================== */
+/* ==================== Left Rail ==================== */
 .left-rail {
   display: flex;
   flex-direction: column;
@@ -146,7 +141,7 @@ button {
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  border: 1.5px dashed rgba(255, 173, 168, 0.4);
+  border: 1.5px dashed rgba(255, 173, 168, 0.45);
   background: radial-gradient(circle, rgba(231, 83, 77, 0.28) 0%, rgba(231, 83, 77, 0.08) 70%);
   color: #ff9c96;
   display: grid;
@@ -241,7 +236,6 @@ button {
   border-radius: 999px;
   padding: 9px 14px;
   gap: 9px;
-  transition: border-color 0.2s ease, background 0.2s ease;
 }
 
 .search-box:focus-within {
@@ -334,7 +328,7 @@ button {
   border-radius: 26px;
   background: linear-gradient(126deg, #ef5e57 0%, #c83a3c 48%, #6d1f26 100%);
   padding: 24px 26px;
-  min-height: 248px;
+  min-height: 256px;
   display: flex;
   align-items: stretch;
   justify-content: space-between;
@@ -360,8 +354,8 @@ button {
   inset: 0;
   border-radius: 26px;
   background:
-    radial-gradient(circle at 75% 32%, rgba(255, 224, 178, 0.26) 0%, transparent 48%),
-    radial-gradient(circle at 12% 88%, rgba(255, 130, 120, 0.25) 0%, transparent 45%);
+    radial-gradient(circle at 75% 32%, rgba(255, 224, 178, 0.24) 0%, transparent 48%),
+    radial-gradient(circle at 12% 88%, rgba(255, 130, 120, 0.22) 0%, transparent 45%);
   z-index: -1;
   pointer-events: none;
 }
@@ -372,7 +366,7 @@ button {
   right: 22px;
   display: flex;
   gap: 6px;
-  z-index: 4;
+  z-index: 5;
 }
 
 .hero-dot {
@@ -390,7 +384,7 @@ button {
 
 .hero-left {
   width: 58%;
-  z-index: 2;
+  z-index: 3;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -420,9 +414,10 @@ button {
 }
 
 .platform-chip {
-  width: 26px;
+  min-width: 28px;
   height: 26px;
-  border-radius: 50%;
+  padding: 0 8px;
+  border-radius: 999px;
   background: rgba(18, 8, 10, 0.42);
   border: 1px solid rgba(255, 255, 255, 0.22);
   display: grid;
@@ -446,8 +441,8 @@ button {
   margin: 0;
   font-size: 0.84rem;
   line-height: 1.5;
-  color: rgba(255, 245, 245, 0.86);
-  max-width: 410px;
+  color: rgba(255, 245, 245, 0.88);
+  max-width: 420px;
 }
 
 .hero-quick-stats {
@@ -457,7 +452,7 @@ button {
 }
 
 .quick-stat-chip {
-  background: rgba(22, 7, 10, 0.38);
+  background: rgba(22, 7, 10, 0.42);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 11px;
   padding: 5px 10px;
@@ -483,8 +478,8 @@ button {
 }
 
 .cluster-dot {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   border: 2px solid #91262c;
   margin-left: -8px;
@@ -492,6 +487,12 @@ button {
   background: #230c10;
   display: grid;
   place-items: center;
+}
+
+.cluster-dot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .cluster-dot:first-child {
@@ -534,10 +535,10 @@ button {
 
 .hero-artwork {
   position: absolute;
-  right: 12px;
+  right: 8px;
   bottom: 0;
-  top: -28px;
-  width: 44%;
+  top: -34px;
+  width: 46%;
   pointer-events: none;
   display: flex;
   align-items: flex-end;
@@ -545,10 +546,19 @@ button {
   z-index: 2;
 }
 
+.hero-portrait-img {
+  width: 100%;
+  height: 100%;
+  max-height: 292px;
+  object-fit: contain;
+  object-position: bottom right;
+  filter: drop-shadow(0 18px 26px rgba(15, 3, 5, 0.52));
+}
+
 .hero-artwork svg {
   width: 100%;
   height: 100%;
-  max-height: 276px;
+  max-height: 280px;
   filter: drop-shadow(0 18px 24px rgba(15, 3, 5, 0.45));
 }
 
@@ -571,14 +581,13 @@ button {
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--text-muted);
-  transition: color 0.2s ease;
 }
 
 .see-more-btn:hover {
   color: var(--cream-pill);
 }
 
-/* ==================== Showcase Strip ("New Games" Styled Row) ==================== */
+/* ==================== Showcase Strip ==================== */
 .showcase-strip-wrap {
   position: relative;
   display: flex;
@@ -599,7 +608,7 @@ button {
   background: var(--card-dark);
   border: 1px solid var(--border-wine);
   padding: 16px;
-  min-height: 186px;
+  min-height: 194px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -625,8 +634,28 @@ button {
 .showcase-card-art {
   position: absolute;
   inset: 0;
-  opacity: 0.45;
   pointer-events: none;
+  overflow: hidden;
+}
+
+.showcase-card-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  opacity: 0.72;
+  transition: transform 0.35s ease;
+}
+
+.showcase-card:hover .showcase-card-art img {
+  transform: scale(1.06);
+}
+
+.showcase-card-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(22, 7, 10, 0.15) 0%, rgba(22, 7, 10, 0.65) 55%, rgba(20, 6, 9, 0.96) 100%);
 }
 
 .showcase-card-top {
@@ -656,13 +685,13 @@ button {
 .showcase-tag-pill {
   background: #ffffff;
   color: #250c10;
-  border-radius: 50%;
+  border-radius: 999px;
   min-width: 32px;
-  height: 32px;
-  padding: 0 8px;
+  height: 28px;
+  padding: 0 10px;
   display: inline-grid;
   place-items: center;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 800;
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
 }
@@ -709,11 +738,6 @@ button {
   place-items: center;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
   z-index: 4;
-  transition: transform 0.2s ease;
-}
-
-.strip-next-btn:hover {
-  transform: scale(1.08);
 }
 
 .strip-next-btn svg {
@@ -721,7 +745,7 @@ button {
   height: 16px;
 }
 
-/* ==================== Bottom Activity Card ("Last Downloads" Style) ==================== */
+/* ==================== Bottom Activity Card ==================== */
 .activity-card {
   position: relative;
   border-radius: 20px;
@@ -733,7 +757,6 @@ button {
   justify-content: space-between;
   gap: 16px;
   box-shadow: var(--shadow-card);
-  overflow: hidden;
 }
 
 .activity-left {
@@ -752,10 +775,17 @@ button {
   display: grid;
   place-items: center;
   flex-shrink: 0;
+  overflow: hidden;
   font-family: "Space Grotesk", sans-serif;
   font-weight: 700;
   font-size: 0.88rem;
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+}
+
+.activity-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .activity-info h3 {
@@ -805,7 +835,6 @@ button {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  transition: transform 0.2s ease;
 }
 
 .circle-action-coral {
@@ -818,18 +847,13 @@ button {
   color: #250c10;
 }
 
-.circle-action-coral:hover,
-.circle-action-light:hover {
-  transform: scale(1.08);
-}
-
 .circle-action-coral svg,
 .circle-action-light svg {
   width: 14px;
   height: 14px;
 }
 
-/* ==================== Right Column: Game Switcher + Your Statistic ==================== */
+/* ==================== Right Column ==================== */
 .right-column {
   display: flex;
   flex-direction: column;
@@ -873,6 +897,13 @@ button {
   display: grid;
   place-items: center;
   overflow: hidden;
+  background: #1b080b;
+}
+
+.game-switch-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .game-switch-text {
@@ -885,9 +916,6 @@ button {
   font-size: 0.84rem;
   font-weight: 700;
   color: #fff;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .game-switch-text span {
@@ -920,8 +948,6 @@ button {
   flex-direction: column;
   justify-content: space-between;
   box-shadow: var(--shadow-card);
-  position: relative;
-  overflow: hidden;
 }
 
 .stats-header {
@@ -943,12 +969,6 @@ button {
   display: grid;
   place-items: center;
   color: var(--text-soft);
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-.stats-arrow-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
 }
 
 .stats-arrow-btn svg {
@@ -956,7 +976,6 @@ button {
   height: 16px;
 }
 
-/* Organic Multi-Layer Glowing Blob Ring */
 .blob-ring-stage {
   position: relative;
   width: 196px;
@@ -970,7 +989,6 @@ button {
   position: absolute;
   inset: 8px;
   border-radius: 44% 56% 52% 48% / 48% 42% 58% 52%;
-  filter: blur(0.4px);
 }
 
 .blob-1 {
@@ -1028,14 +1046,14 @@ button {
 
 .blob-value {
   font-family: "Space Grotesk", sans-serif;
-  font-size: 1.5rem;
+  font-size: 1.48rem;
   font-weight: 700;
   color: #ffffff;
   line-height: 1.2;
 }
 
 .blob-sub {
-  font-size: 0.66rem;
+  font-size: 0.64rem;
   color: var(--cream-pill);
   margin-top: 2px;
 }
@@ -1054,12 +1072,10 @@ button {
   gap: 6px;
   padding: 8px 4px;
   border-radius: 14px;
-  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .mini-hour-pill:hover {
   background: rgba(255, 255, 255, 0.06);
-  transform: translateY(-2px);
 }
 
 .mini-hour-badge {
@@ -1070,7 +1086,6 @@ button {
   place-items: center;
   font-weight: 800;
   font-size: 0.72rem;
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
 }
 
 .mini-hour-pill span {
@@ -1079,7 +1094,7 @@ button {
   color: #f6e7e6;
 }
 
-/* ==================== Far-Right Squad Rail ==================== */
+/* ==================== Squad Rail ==================== */
 .squad-rail {
   display: flex;
   flex-direction: column;
@@ -1094,11 +1109,6 @@ button {
   border-radius: 50%;
   padding: 3px;
   background: rgba(255, 255, 255, 0.14);
-  transition: transform 0.2s ease;
-}
-
-.squad-self-avatar:hover {
-  transform: scale(1.06);
 }
 
 .avatar-svg {
@@ -1118,6 +1128,7 @@ button {
   height: 11px;
   border-radius: 50%;
   border: 2px solid #391216;
+  background: #9e7578;
 }
 
 .status-dot.online {
@@ -1142,12 +1153,11 @@ button {
 
 .squad-group-card.compact {
   margin-top: auto;
+  padding: 10px 8px;
 }
 
 .squad-group-head {
   color: var(--text-soft);
-  display: grid;
-  place-items: center;
 }
 
 .squad-group-head svg {
@@ -1167,28 +1177,33 @@ button {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  transition: transform 0.2s ease;
+  overflow: visible;
 }
 
-.squad-friend-btn:hover {
-  transform: scale(1.1);
+.squad-friend-btn img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border-wine-strong);
 }
 
-.squad-friend-tag {
-  position: absolute;
-  left: 50%;
-  bottom: -6px;
-  transform: translateX(-50%);
-  font-size: 0.52rem;
-  font-weight: 800;
-  padding: 1px 5px;
-  border-radius: 999px;
-  background: var(--coral);
-  color: #fff;
-  white-space: nowrap;
+.squad-add-mini {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 198, 194, 0.35);
+  color: var(--text-soft);
+  display: grid;
+  place-items: center;
 }
 
-/* ==================== Modals (Enka / Tracker Inspector & Profile) ==================== */
+.squad-add-mini svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ==================== Modals ==================== */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1206,7 +1221,7 @@ button {
 
 .modal-panel {
   width: 100%;
-  max-width: 900px;
+  max-width: 920px;
   max-height: 90vh;
   overflow-y: auto;
   border-radius: 26px;
@@ -1217,7 +1232,7 @@ button {
 }
 
 .profile-panel {
-  max-width: 620px;
+  max-width: 720px;
 }
 
 .modal-header {
@@ -1261,7 +1276,17 @@ button {
   background: var(--coral);
 }
 
-/* Inspector Layout */
+.info-callout {
+  background: rgba(246, 228, 182, 0.1);
+  border: 1px solid rgba(246, 228, 182, 0.26);
+  color: #fcefd0;
+  border-radius: 14px;
+  padding: 11px 14px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  margin-bottom: 16px;
+}
+
 .inspector-tabs {
   display: flex;
   gap: 8px;
@@ -1287,7 +1312,7 @@ button {
 
 .enka-grid {
   display: grid;
-  grid-template-columns: 1.05fr 1.2fr;
+  grid-template-columns: 1fr 1.2fr;
   gap: 18px;
 }
 
@@ -1299,29 +1324,36 @@ button {
   padding: 18px;
 }
 
-.enka-stat-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 14px;
+.inspector-portrait {
+  width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  border-radius: 14px;
+  background: radial-gradient(circle, rgba(255, 105, 97, 0.16), rgba(15, 5, 7, 0.7));
+  margin-bottom: 12px;
 }
 
-.enka-stat-row {
-  background: rgba(255, 255, 255, 0.04);
-  border-radius: 12px;
-  padding: 9px 12px;
+.ability-row {
   display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.ability-pill {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  font-size: 0.78rem;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-wine);
+  font-size: 0.73rem;
 }
 
-.enka-stat-row span {
-  color: var(--text-soft);
-}
-
-.enka-stat-row strong {
-  color: var(--cream-pill);
+.ability-pill img {
+  width: 18px;
+  height: 18px;
 }
 
 .artifact-list {
@@ -1343,10 +1375,6 @@ button {
   justify-content: space-between;
   gap: 10px;
   margin-bottom: 6px;
-}
-
-.artifact-head strong {
-  font-size: 0.84rem;
 }
 
 .cv-pill {
@@ -1372,89 +1400,89 @@ button {
   color: var(--text-soft);
 }
 
-.match-table {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.match-row {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr 0.9fr 0.9fr;
-  gap: 10px;
-  align-items: center;
-  padding: 12px 14px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border-wine);
-  font-size: 0.8rem;
-}
-
-.match-row.win {
-  border-left: 3px solid #4ce38a;
-}
-
-.match-row.loss {
-  border-left: 3px solid var(--coral-bright);
-}
-
-/* Profile Form */
+/* Form */
 .form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 12px;
 }
 
 .form-field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
 }
 
 .form-field span {
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--text-soft);
 }
 
 .form-field input,
-.form-field select {
-  background: rgba(18, 5, 8, 0.72);
+.enka-import-box textarea {
+  background: rgba(18, 5, 8, 0.75);
   border: 1px solid var(--border-wine-strong);
   border-radius: 12px;
-  padding: 10px 12px;
-  font-size: 0.86rem;
+  padding: 9px 12px;
+  font-size: 0.84rem;
   color: #fff;
   outline: none;
+  width: 100%;
 }
 
 .form-field input:focus,
-.form-field select:focus {
+.enka-import-box textarea:focus {
   border-color: var(--coral-bright);
+}
+
+.enka-import-box {
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(17, 5, 8, 0.55);
+  border: 1px solid var(--border-wine);
+}
+
+.enka-import-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.enka-import-head strong {
+  font-size: 0.82rem;
+}
+
+.enka-hint {
+  font-size: 0.72rem;
+  color: var(--text-soft);
+}
+
+.enka-hint code {
+  color: var(--cream-pill);
 }
 
 .form-actions {
   display: flex;
   justify-content: flex-end;
   gap: 10px;
-  margin-top: 20px;
+  flex-wrap: wrap;
+  margin-top: 18px;
 }
 
 .btn-primary,
 .btn-secondary {
   padding: 10px 18px;
   border-radius: 999px;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 700;
 }
 
 .btn-primary {
   background: var(--coral);
   color: #fff;
-}
-
-.btn-primary:hover {
-  background: var(--coral-bright);
 }
 
 .btn-secondary {
@@ -1484,7 +1512,7 @@ button {
   box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
 }
 
-/* ==================== Responsive Breakpoints ==================== */
+/* ==================== Responsive ==================== */
 @media (max-width: 1180px) {
   .content-columns {
     grid-template-columns: 1fr;
@@ -1493,7 +1521,6 @@ button {
   .right-column {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 18px;
   }
 }
 
@@ -1507,19 +1534,10 @@ button {
     padding: 18px;
   }
 
-  .left-rail {
-    flex-direction: row;
-    padding: 4px 6px;
-  }
-
-  .rail-nav {
-    flex-direction: row;
-    gap: 8px;
-  }
-
+  .left-rail,
+  .rail-nav,
   .squad-rail {
     flex-direction: row;
-    justify-content: space-between;
   }
 
   .squad-group-card,
@@ -1564,19 +1582,5 @@ button {
 
   .search-box {
     width: 100%;
-  }
-
-  .match-row {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .blob-1,
-  .blob-2 {
-    animation: none;
-  }
-  * {
-    transition: none !important;
   }
 }
