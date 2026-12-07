@@ -691,6 +691,8 @@
         desc: a.description || "",
         portrait: a.fullPortrait || a.displayIcon,
         icon: a.displayIcon,
+        backgroundArt: a.background || "",
+        bgColors: Array.isArray(a.backgroundGradientColors) ? a.backgroundGradientColors : null,
         abilities: (a.abilities || []).filter((ab) => ab.displayName && ab.displayIcon),
         badge: a.role ? a.role.displayName.slice(0, 4).toUpperCase() : "AGT",
       }));
@@ -705,6 +707,7 @@
           return {
             id: String(ch.avatarId),
             name: ch.name || meta.name || `Character #${ch.avatarId}`,
+            element: ch.element || meta.element || "",
             role: `Lv.${ch.level} · C${ch.constellations}`,
             desc: ch.weaponInfo
               ? `${ch.weaponInfo.name} R${ch.weaponInfo.refinement} · ${ch.totalCv} CV`
@@ -724,6 +727,7 @@
         return list.map((c) => ({
           id: String(c.id),
           name: c.name,
+          element: c.element || "",
           role: `${c.element || "Element"} · ${c.weaponType || "5★"}`,
           desc: "Enter your Genshin UID above to load your real Enka.Network showcase.",
           portrait: getGenshinSplashUrl(c.icon),
@@ -1103,12 +1107,69 @@
       .join("");
   }
 
+  function getCharacterTheme(char, gameId) {
+    if (char && char.bgColors && char.bgColors.length >= 2) {
+      const hex = (c) => `#${String(c).replace("#", "").slice(0, 6)}`;
+      const c1 = hex(char.bgColors[0]);
+      const c2 = hex(char.bgColors[char.bgColors.length - 1]);
+      return {
+        bg1: c1,
+        bg2: "#130b14",
+        accent: hex(char.bgColors[1] || char.bgColors[0]),
+        glow: `${c1}66`,
+        watermark: char.backgroundArt || "",
+      };
+    }
+
+    const elemMap = {
+      Water: { bg1: "#143769", bg2: "#0a1730", accent: "#4fc3ff", glow: "rgba(79, 195, 255, 0.36)" },
+      Hydro: { bg1: "#143769", bg2: "#0a1730", accent: "#4fc3ff", glow: "rgba(79, 195, 255, 0.36)" },
+      Fire: { bg1: "#5e1820", bg2: "#1e090e", accent: "#ff7256", glow: "rgba(255, 114, 86, 0.36)" },
+      Pyro: { bg1: "#5e1820", bg2: "#1e090e", accent: "#ff7256", glow: "rgba(255, 114, 86, 0.36)" },
+      Wind: { bg1: "#13473e", bg2: "#091c1a", accent: "#5cf0c5", glow: "rgba(92, 240, 197, 0.34)" },
+      Anemo: { bg1: "#13473e", bg2: "#091c1a", accent: "#5cf0c5", glow: "rgba(92, 240, 197, 0.34)" },
+      Electric: { bg1: "#381a63", bg2: "#140929", accent: "#c77dff", glow: "rgba(199, 125, 255, 0.36)" },
+      Electro: { bg1: "#381a63", bg2: "#140929", accent: "#c77dff", glow: "rgba(199, 125, 255, 0.36)" },
+      Rock: { bg1: "#523a14", bg2: "#1b1307", accent: "#f6cf65", glow: "rgba(246, 207, 101, 0.34)" },
+      Geo: { bg1: "#523a14", bg2: "#1b1307", accent: "#f6cf65", glow: "rgba(246, 207, 101, 0.34)" },
+      Ice: { bg1: "#1b4466", bg2: "#0a1b2b", accent: "#9be5ff", glow: "rgba(155, 229, 255, 0.34)" },
+      Cryo: { bg1: "#1b4466", bg2: "#0a1b2b", accent: "#9be5ff", glow: "rgba(155, 229, 255, 0.34)" },
+      Grass: { bg1: "#1c4a26", bg2: "#091c0e", accent: "#7be667", glow: "rgba(123, 230, 103, 0.34)" },
+      Dendro: { bg1: "#1c4a26", bg2: "#091c0e", accent: "#7be667", glow: "rgba(123, 230, 103, 0.34)" },
+    };
+
+    const elKey = char && (char.element || (char.role || "").split("·")[0].trim());
+    if (elKey && elemMap[elKey]) {
+      return { ...elemMap[elKey], watermark: "" };
+    }
+
+    if (char && char.colorA) {
+      return {
+        bg1: char.colorB || "#22182c",
+        bg2: "#100c18",
+        accent: char.colorA,
+        glow: `${char.colorA}55`,
+        watermark: "",
+      };
+    }
+
+    const g = BASE_GAMES[gameId];
+    return { bg1: "#251833", bg2: "#110c19", accent: g.accent, glow: `${g.accent}44`, watermark: "" };
+  }
+
   function openInspector(charId = null) {
     const game = BASE_GAMES[state.activeGameId];
     const roster = getActiveRoster(game.id);
     const char = roster.find((c) => c.id === charId) || roster[0];
+    const theme = getCharacterTheme(char, game.id);
 
-    els.inspectorEyebrow.textContent = `${game.name.toUpperCase()} · ENKA / ROSTER INSPECTOR`;
+    const panel = els.inspectorModal.querySelector(".inspector-panel");
+    panel.style.setProperty("--char-bg-1", theme.bg1);
+    panel.style.setProperty("--char-bg-2", theme.bg2);
+    panel.style.setProperty("--char-accent", theme.accent);
+    panel.style.setProperty("--char-glow", theme.glow);
+
+    els.inspectorEyebrow.textContent = `${game.name.toUpperCase()} · CHARACTER THEME & BUILD`;
     els.inspectorTitle.textContent = `${char.name} — ${char.role}`;
 
     const tabsHtml = roster
@@ -1194,16 +1255,28 @@
       <div class="inspector-tabs">${tabsHtml}</div>
       <div class="enka-grid">
         <div class="enka-hero-box">
+          ${theme.watermark ? `<div class="char-stage-bg-mark" style="background-image:url('${theme.watermark}')"></div>` : ""}
           ${char.portrait ? `<img class="inspector-portrait" src="${char.portrait}" alt="${char.name}">` : ""}
-          <h3 style="margin:0 0 6px;">${char.name}</h3>
-          <p style="margin:0;font-size:0.82rem;color:var(--text-soft);line-height:1.5;">${char.desc || char.role}</p>
-          ${leftDetails}
+          <div style="position:relative;z-index:1;">
+            <h3 style="margin:0 0 6px;font-size:1.3rem;">${char.name}</h3>
+            <p style="margin:0;font-size:0.84rem;color:var(--text-soft);line-height:1.5;">${char.desc || char.role}</p>
+            ${leftDetails}
+          </div>
         </div>
         <div class="enka-artifacts-box">${rightPaneHtml}</div>
       </div>
     `;
 
     els.inspectorModal.hidden = false;
+    const inspImg = els.inspectorBody.querySelector(".inspector-portrait");
+    if (inspImg && char.icon) {
+      inspImg.addEventListener("error", () => {
+        if (inspImg.src !== char.icon) inspImg.src = char.icon;
+      });
+    }
+    if (window.gsap) {
+      window.gsap.fromTo(".inspector-portrait", { scale: 0.92, y: 14, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.38, ease: "power2.out" });
+    }
   }
 
   function openProfileModal() {
@@ -1222,6 +1295,9 @@
   }
 
   function renderAll() {
+    document.body.setAttribute("data-theme", state.activeGameId);
+    const shell = document.getElementById("dashboard-shell");
+    if (shell) shell.setAttribute("data-theme", state.activeGameId);
     renderHeader();
     renderHero();
     renderShowcase();

@@ -98,9 +98,64 @@ button {
   padding: 24px 22px 24px 18px;
 }
 
-.app-stage.is-genshin-sky .dashboard-shell {
-  background: linear-gradient(155deg, rgba(44, 24, 48, 0.78) 0%, rgba(30, 18, 38, 0.82) 55%, rgba(22, 13, 28, 0.86) 100%);
-  border-color: rgba(210, 232, 255, 0.24);
+.app-stage.is-genshin-sky .dashboard-shell,
+body[data-theme="genshin"] .dashboard-shell,
+body[data-theme="genshin"] .profile-panel,
+body[data-theme="genshin"] .toast-item {
+  --card-dark: rgba(14, 24, 50, 0.9);
+  --card-hover: rgba(24, 41, 82, 0.96);
+  --border-wine: rgba(154, 204, 255, 0.18);
+  --border-wine-strong: rgba(246, 223, 157, 0.38);
+  --coral: #3f8cff;
+  --coral-bright: #75b7ff;
+  --cream-pill: #f6df9d;
+  --cream-text: #131c36;
+  --text-soft: #c7dcfb;
+  --text-muted: #84a0cf;
+}
+
+.app-stage.is-genshin-sky .dashboard-shell,
+body[data-theme="genshin"] .dashboard-shell {
+  background: linear-gradient(155deg, rgba(20, 34, 68, 0.86) 0%, rgba(14, 24, 52, 0.9) 55%, rgba(10, 17, 38, 0.94) 100%);
+  border-color: rgba(180, 220, 255, 0.25);
+}
+
+body[data-theme="wuwa"] .dashboard-shell,
+body[data-theme="wuwa"] .profile-panel {
+  --card-dark: #19161d;
+  --card-hover: #25202b;
+  --border-wine: rgba(240, 195, 118, 0.18);
+  --border-wine-strong: rgba(240, 195, 118, 0.36);
+  --coral: #e5a94c;
+  --coral-bright: #ffd07b;
+  --cream-pill: #f9e6b3;
+  --cream-text: #1c1610;
+  --text-soft: #e0d3be;
+  --text-muted: #9e907a;
+}
+
+body[data-theme="wuwa"] .dashboard-shell {
+  background: linear-gradient(155deg, #27201b 0%, #1c171b 55%, #141118 100%);
+  border-color: rgba(245, 205, 130, 0.2);
+}
+
+body[data-theme="nte"] .dashboard-shell,
+body[data-theme="nte"] .profile-panel {
+  --card-dark: #191029;
+  --card-hover: #26183d;
+  --border-wine: rgba(226, 135, 255, 0.18);
+  --border-wine-strong: rgba(88, 232, 200, 0.36);
+  --coral: #de5397;
+  --coral-bright: #ff7ab8;
+  --cream-pill: #7cf5db;
+  --cream-text: #131b26;
+  --text-soft: #dfd0f5;
+  --text-muted: #9b84bf;
+}
+
+body[data-theme="nte"] .dashboard-shell {
+  background: linear-gradient(155deg, #26143b 0%, #1a0f2e 55%, #130b24 100%);
+  border-color: rgba(210, 150, 255, 0.22);
 }
 
 /* ==================== Left Rail ==================== */
@@ -564,10 +619,10 @@ button {
 
 .hero-artwork {
   position: absolute;
-  right: 8px;
+  right: 4px;
   bottom: 0;
-  top: -34px;
-  width: 46%;
+  top: -46px;
+  width: 50%;
   pointer-events: none;
   display: flex;
   align-items: flex-end;
@@ -578,10 +633,10 @@ button {
 .hero-portrait-img {
   width: 100%;
   height: 100%;
-  max-height: 292px;
+  max-height: 332px;
   object-fit: contain;
   object-position: bottom right;
-  filter: drop-shadow(0 18px 26px rgba(15, 3, 5, 0.52));
+  filter: drop-shadow(0 18px 26px rgba(10, 8, 16, 0.56));
 }
 
 .hero-artwork svg {
@@ -637,7 +692,7 @@ button {
   background: var(--card-dark);
   border: 1px solid var(--border-wine);
   padding: 16px;
-  min-height: 194px;
+  min-height: 248px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -648,16 +703,16 @@ button {
 }
 
 .showcase-card.is-featured-tilt {
-  transform: rotate(-3deg) translateY(-2px);
+  transform: rotate(-2.5deg) translateY(-2px);
   border-style: dashed;
-  border-color: rgba(255, 200, 195, 0.28);
+  border-color: var(--border-wine-strong);
 }
 
 .showcase-card:hover {
-  transform: rotate(0deg) translateY(-5px) scale(1.02);
+  transform: rotate(0deg) translateY(-6px) scale(1.025);
   border-style: solid;
-  border-color: rgba(255, 118, 110, 0.55);
-  box-shadow: 0 22px 40px rgba(10, 2, 4, 0.52);
+  border-color: var(--coral-bright);
+  box-shadow: 0 22px 44px rgba(5, 8, 18, 0.58);
 }
 
 .showcase-card-art {
@@ -671,20 +726,20 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
-  opacity: 0.72;
+  object-position: center 12%;
+  opacity: 0.86;
   transition: transform 0.35s ease;
 }
 
 .showcase-card:hover .showcase-card-art img {
-  transform: scale(1.06);
+  transform: scale(1.08);
 }
 
 .showcase-card-art::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(22, 7, 10, 0.15) 0%, rgba(22, 7, 10, 0.65) 55%, rgba(20, 6, 9, 0.96) 100%);
+  background: linear-gradient(180deg, rgba(10, 12, 22, 0.05) 0%, rgba(12, 14, 24, 0.52) 55%, rgba(10, 10, 18, 0.94) 100%);
 }
 
 .showcase-card-top {
@@ -778,7 +833,7 @@ button {
 .activity-card {
   position: relative;
   border-radius: 20px;
-  background: linear-gradient(95deg, #270e12 0%, #5e2228 45%, #2a0f14 100%);
+  background: linear-gradient(95deg, var(--card-dark) 0%, color-mix(in srgb, var(--coral) 26%, var(--card-dark)) 48%, var(--card-dark) 100%);
   border: 1px solid var(--border-wine);
   padding: 14px 18px;
   display: flex;
@@ -914,8 +969,8 @@ button {
 }
 
 .game-switch-item.is-active {
-  background: linear-gradient(100deg, rgba(231, 83, 77, 0.24) 0%, rgba(37, 12, 16, 0.96) 75%);
-  border-color: rgba(255, 114, 106, 0.55);
+  background: linear-gradient(100deg, color-mix(in srgb, var(--coral) 28%, transparent) 0%, var(--card-dark) 75%);
+  border-color: var(--coral-bright);
 }
 
 .game-switch-thumb {
@@ -970,7 +1025,7 @@ button {
 .stats-card {
   flex: 1;
   border-radius: 24px;
-  background: linear-gradient(170deg, #2b1014 0%, #210a0d 100%);
+  background: linear-gradient(170deg, var(--card-hover) 0%, var(--card-dark) 100%);
   border: 1px solid var(--border-wine);
   padding: 18px;
   display: flex;
@@ -1021,7 +1076,7 @@ button {
 }
 
 .blob-1 {
-  background: conic-gradient(from 20deg, #ff6b63, #f6e4b6, #9c88ff, #d94148, #ff6b63);
+  background: conic-gradient(from 20deg, var(--coral-bright), var(--cream-pill), #9c88ff, var(--coral), var(--coral-bright));
   opacity: 0.92;
   animation: blobSpin 14s linear infinite;
 }
@@ -1029,7 +1084,7 @@ button {
 .blob-2 {
   inset: 3px;
   border-radius: 54% 46% 42% 58% / 56% 50% 50% 44%;
-  background: radial-gradient(circle at 28% 22%, rgba(255, 120, 110, 0.72), transparent 55%),
+  background: radial-gradient(circle at 28% 22%, color-mix(in srgb, var(--coral-bright) 72%, transparent), transparent 55%),
     radial-gradient(circle at 75% 78%, rgba(162, 134, 255, 0.65), transparent 55%);
   animation: blobSpinReverse 18s linear infinite;
 }
@@ -1058,7 +1113,7 @@ button {
   width: 132px;
   height: 132px;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 20%, #3a171c 0%, #210a0d 85%);
+  background: radial-gradient(circle at 30% 20%, var(--card-hover) 0%, var(--card-dark) 85%);
   box-shadow: inset 0 2px 12px rgba(255, 255, 255, 0.08), 0 10px 24px rgba(0, 0, 0, 0.5);
   display: flex;
   flex-direction: column;
@@ -1250,18 +1305,22 @@ button {
 
 .modal-panel {
   width: 100%;
-  max-width: 920px;
-  max-height: 90vh;
+  max-width: 1080px;
+  max-height: 92vh;
   overflow-y: auto;
   border-radius: 26px;
-  background: linear-gradient(155deg, #3c1419 0%, #240b0e 100%);
-  border: 1px solid var(--border-wine-strong);
-  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+  background: linear-gradient(155deg, var(--char-bg-1, #26142e) 0%, var(--char-bg-2, #150b18) 100%);
+  border: 1px solid var(--char-accent, var(--border-wine-strong));
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.72);
   padding: 24px;
+  position: relative;
+  transition: background 0.45s ease, border-color 0.45s ease;
 }
 
 .profile-panel {
   max-width: 720px;
+  background: linear-gradient(155deg, var(--card-hover) 0%, var(--card-dark) 100%);
+  border-color: var(--border-wine-strong);
 }
 
 .modal-header {
@@ -1341,25 +1400,49 @@ button {
 
 .enka-grid {
   display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 18px;
+  grid-template-columns: 1.05fr 1.15fr;
+  gap: 20px;
 }
 
-.enka-hero-box,
+.enka-hero-box {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 28%, var(--char-glow, rgba(100, 175, 255, 0.28)) 0%, rgba(10, 12, 22, 0.72) 72%);
+  border: 1px solid var(--char-accent, var(--border-wine));
+  border-radius: 22px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
 .enka-artifacts-box {
-  background: rgba(21, 7, 10, 0.65);
+  background: rgba(12, 14, 24, 0.62);
   border: 1px solid var(--border-wine);
-  border-radius: 20px;
-  padding: 18px;
+  border-radius: 22px;
+  padding: 20px;
+}
+
+.char-stage-bg-mark {
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  pointer-events: none;
 }
 
 .inspector-portrait {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  max-height: 220px;
+  height: 360px;
   object-fit: contain;
-  border-radius: 14px;
-  background: radial-gradient(circle, rgba(255, 105, 97, 0.16), rgba(15, 5, 7, 0.7));
-  margin-bottom: 12px;
+  object-position: center bottom;
+  border-radius: 16px;
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.55));
+  margin-bottom: 14px;
 }
 
 .ability-row {
@@ -1793,4 +1876,26 @@ button {
   color: #d7ecff;
   font-size: 0.71rem;
   font-weight: 700;
+}
+
+.worker-snippet-details {
+  margin-top: 8px;
+  font-size: 0.71rem;
+  color: #cfe0ff;
+}
+
+.worker-snippet-details summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #f6df9d;
+}
+
+.worker-snippet-details pre {
+  margin: 6px 0 0;
+  padding: 8px;
+  border-radius: 10px;
+  background: rgba(8, 12, 24, 0.85);
+  overflow-x: auto;
+  font-size: 0.68rem;
+  line-height: 1.4;
 }
