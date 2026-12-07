@@ -642,28 +642,51 @@
     els.enkaFetchBtn.disabled = true;
 
     const customProxy = (els.enkaProxyInput.value || state.proxyPrefix || "").trim();
-    const fetchUrl = customProxy ? `${customProxy}${encodeURIComponent(targetApiUrl)}` : targetApiUrl;
+    const candidates = [`./api/enka?uid=${cleanUid}`];
+    if (customProxy) {
+      candidates.push(
+        customProxy.includes("uid=")
+          ? `${customProxy}${cleanUid}`
+          : `${customProxy}${encodeURIComponent(targetApiUrl)}`
+      );
+    }
 
-    try {
-      const res = await fetch(fetchUrl);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const json = await res.json();
-      applyEnkaData(json, cleanUid);
-      els.enkaCorsAssist.hidden = true;
-      showToast(`Loaded Enka.Network showcase for UID ${cleanUid}`);
-    } catch {
-      // Browser CORS blocked direct enka.network/api/uid fetch -> show 1-click JSON helper
+    let loaded = false;
+    let lastStatus = 0;
+
+    for (const url of candidates) {
+      try {
+        const res = await fetch(url);
+        lastStatus = res.status;
+        if (!res.ok) continue;
+        const json = await res.json();
+        if (json && json.playerInfo) {
+          applyEnkaData(json, cleanUid);
+          els.enkaCorsAssist.hidden = true;
+          showToast(`Loaded Enka.Network showcase for UID ${cleanUid}`);
+          loaded = true;
+          break;
+        }
+      } catch {
+        // Try next candidate
+      }
+    }
+
+    if (!loaded) {
       state.user.games.genshin.id = cleanUid;
       saveUserData(state.user);
       els.enkaCorsAssist.hidden = false;
-      els.enkaAssistMsg.textContent = `UID ${cleanUid} (${detectGenshinServer(cleanUid)}) ready. Enka.Network blocks direct browser CORS without a proxy — click Open Enka JSON, copy all, and paste below to render every stat & artifact:`;
+      els.enkaAssistMsg.textContent =
+        lastStatus === 404 && location.hostname.endsWith("github.io")
+          ? `UID ${cleanUid} (${detectGenshinServer(cleanUid)}) ready. GitHub Pages has no backend for /api/enka — deploy this repo on Vercel for automatic UID-only fetch, or click Open Enka JSON and paste below:`
+          : `UID ${cleanUid} (${detectGenshinServer(cleanUid)}) could not be fetched directly (status ${lastStatus || "CORS"}). Click Open Enka JSON and paste below, or paste your Vercel /api/enka?uid= URL:`;
       renderHeader();
       renderHero();
-      showToast("Open Enka JSON link & paste response to load full UID details");
-    } finally {
-      els.enkaFetchBtn.textContent = "Lookup UID";
-      els.enkaFetchBtn.disabled = false;
+      showToast("Use Vercel backend or paste Enka JSON to load builds");
     }
+
+    els.enkaFetchBtn.textContent = "Lookup UID";
+    els.enkaFetchBtn.disabled = false;
   }
 
   function applyEnkaData(rawJsonOrText, fallbackUid = "") {

@@ -1,11 +1,10 @@
 # NEXUS // Multi-Game Stats & Showcase Hub
 
-A burgundy-and-coral multi-game player dashboard supporting **Valorant**, **Genshin Impact (Enka.Network JSON import)**, **Wuthering Waves**, and **NTE (Neverness to Everness)**.
+A multi-game player dashboard supporting **Valorant**, **Genshin Impact (Enka.Network UID backend)**, **Wuthering Waves**, and **NTE (Neverness to Everness)** with per-game UI themes and per-character inspector backdrops.
 
-**Live Demo:** https://abhixsin.github.io/game-landing-page/
+- **GitHub Pages (Static):** https://abhixsin.github.io/game-landing-page/
+- **Vercel (Frontend + `/api/enka` Serverless Backend):** Deploy directly from this repo (`vercel --prod` or import on https://vercel.com/new) for automatic **UID-only** Enka.Network fetching with zero JSON copy-pasting!
 
-## Highlights
+## Backend (`api/enka.js`)
 
-- **Real Official Visuals:** Fetches official Valorant agent portraits & abilities from `valorant-api.com` and Genshin Impact character visuals from `gi.yatta.moe`.
-- **Zero Fake Personal Stats:** Starts cleanly in an unlinked state (`--` / `Not Linked`) until you enter your own Riot ID, UIDs, stats, import an **Enka.Network** UID JSON export, or optionally toggle **Demo Data**.
-- **Interactive Dashboard:** Burgundy-coral card layout, tilted GSAP-animated showcase strip, character/build inspector modal, and total hours tracker.
+Vercel automatically deploys `api/enka.js` as a serverless endpoint at `/api/enka?uid=<UID>`, forwarding `https://enka.network/api/uid/<UID>/` with a `User-Agent` header, 60-second edge caching, and `Access-Control-Allow-Origin: *`.
