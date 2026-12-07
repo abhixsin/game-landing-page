@@ -3,14 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NEXUS // Multi-Game Stats &amp; Showcase Hub</title>
+  <title>NEXUS // Multi-Game Stats &amp; Enka Showcase Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app-stage">
+  <div class="app-stage" id="app-stage">
+    <!-- Classic Genshin Impact (miHoYo 1.0) Animated Celestia Sky Loop -->
+    <canvas class="genshin-sky-canvas" id="genshin-sky-canvas" aria-hidden="true"></canvas>
+
     <div class="dashboard-shell" id="dashboard-shell">
       <!-- Left Navigation Rail -->
       <aside class="left-rail" aria-label="Primary Navigation">
@@ -26,7 +29,7 @@
           <button class="rail-btn is-active" data-game-shortcut="valorant" title="Valorant">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M17.5 13h.01"/></svg>
           </button>
-          <button class="rail-btn" data-game-shortcut="genshin" title="Genshin Impact (Enka)">
+          <button class="rail-btn" data-game-shortcut="genshin" title="Genshin Impact (Enka.Network)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
           </button>
           <button class="rail-btn" data-game-shortcut="wuwa" title="Wuthering Waves">
@@ -35,7 +38,7 @@
           <button class="rail-btn" data-game-shortcut="nte" title="NTE: Neverness to Everness">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
           </button>
-          <button class="rail-btn" id="open-full-stats-btn" title="Roster &amp; Build Inspector">
+          <button class="rail-btn" id="open-full-stats-btn" title="Character / Build Inspector">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
           </button>
         </nav>
@@ -51,7 +54,7 @@
         <header class="topbar">
           <div class="greeting-block">
             <span class="greeting-prefix" id="greeting-prefix">Good evening,</span>
-            <button class="greeting-name-btn" id="edit-profile-trigger" title="Click to link your accounts and enter stats">
+            <button class="greeting-name-btn" id="edit-profile-trigger" title="Click to link accounts or edit stats">
               <span id="player-display-name">PLAYER</span>
               <span class="uid-pill" id="active-uid-pill">Not Linked</span>
             </button>
@@ -60,15 +63,15 @@
           <div class="topbar-actions">
             <div class="search-box">
               <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-              <input type="text" id="global-search" placeholder="Search agents, characters, roles..." aria-label="Search agents or characters">
+              <input type="text" id="global-search" placeholder="Search characters, agents, roles..." aria-label="Search characters or agents">
               <button class="search-clear" id="search-clear-btn" hidden aria-label="Clear search">&times;</button>
             </div>
 
-            <button class="icon-circle-btn" id="sync-profile-btn" title="Link UID / Enter Your Stats" aria-label="Link UID or Enter Stats">
+            <button class="icon-circle-btn" id="sync-profile-btn" title="Edit Profile &amp; Stats" aria-label="Edit Profile and Stats">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
             </button>
 
-            <button class="icon-circle-btn has-dot" id="demo-toggle-btn" title="Preview Sample Data or Clear" aria-label="Preview Sample Data">
+            <button class="icon-circle-btn has-dot" id="demo-toggle-btn" title="Toggle Sample Preview or Clear" aria-label="Toggle Sample Preview">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
             </button>
           </div>
@@ -80,6 +83,7 @@
           <section class="center-column">
             <!-- Hero Featured Game Card -->
             <article class="hero-card" id="hero-card" data-theme="valorant">
+              <div class="hero-namecard-bg" id="hero-namecard-bg" aria-hidden="true"></div>
               <div class="hero-bg-glow"></div>
               <div class="hero-dots" id="hero-dots" role="tablist" aria-label="Switch featured game"></div>
 
@@ -96,6 +100,33 @@
                 <h1 class="hero-title" id="hero-title">Valorant</h1>
                 <p class="hero-subtitle" id="hero-summary"></p>
 
+                <!-- Enka.Network UID-Only Lookup Bar (Shown inside Genshin View) -->
+                <div class="enka-uid-bar" id="enka-uid-bar" hidden>
+                  <form class="enka-uid-form" id="enka-uid-form">
+                    <input
+                      type="text"
+                      id="enka-uid-input"
+                      inputmode="numeric"
+                      pattern="[0-9]{9,10}"
+                      maxlength="10"
+                      placeholder="Enter Genshin UID (e.g. 804192650)"
+                      aria-label="Genshin UID"
+                    >
+                    <button type="submit" class="enka-fetch-btn" id="enka-fetch-btn">Lookup UID</button>
+                  </form>
+
+                  <div class="enka-cors-assist" id="enka-cors-assist" hidden>
+                    <div class="enka-assist-top">
+                      <span id="enka-assist-msg">Enka.Network blocks direct browser requests without a proxy. Open the UID JSON below and paste it to load every stat, weapon &amp; artifact:</span>
+                    </div>
+                    <div class="enka-assist-actions">
+                      <a class="enka-open-link" id="enka-direct-link" href="#" target="_blank" rel="noopener noreferrer">Open Enka JSON &nearr;</a>
+                      <input type="text" id="enka-inline-paste" placeholder="Paste Enka JSON here (auto-loads)..." aria-label="Paste Enka JSON">
+                      <input type="url" id="enka-proxy-input" placeholder="Optional CORS Proxy prefix (e.g. https://your-worker.workers.dev/?url=)" aria-label="Optional CORS proxy URL">
+                    </div>
+                  </div>
+                </div>
+
                 <div class="hero-quick-stats" id="hero-quick-stats"></div>
 
                 <div class="hero-footer-row">
@@ -109,7 +140,7 @@
                 </div>
               </div>
 
-              <!-- Overlapping Hero Artwork (Real Game Portraits + Styled Visual Fallback) -->
+              <!-- Overlapping Hero Artwork -->
               <div class="hero-artwork" id="hero-artwork" aria-hidden="true"></div>
             </article>
 
@@ -170,20 +201,20 @@
 
       <!-- Far-Right Squad Rail -->
       <aside class="squad-rail" aria-label="Player Profile and Party">
-        <button class="squad-self-avatar" id="squad-self-btn" title="Your Profile (Click to edit)">
+        <button class="squad-self-avatar" id="squad-self-btn" title="Your Profile">
           <div class="avatar-svg" id="self-avatar-slot"></div>
           <span class="status-dot" id="self-status-dot"></span>
         </button>
 
         <div class="squad-group-card">
-          <div class="squad-group-head" title="Linked Squad / Teammates">
+          <div class="squad-group-head" title="Character Showcase">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </div>
           <div class="squad-avatars" id="squad-friends-list"></div>
         </div>
 
         <div class="squad-group-card compact">
-          <button class="squad-add-mini" id="squad-add-btn" title="Link Account / Load Demo">
+          <button class="squad-add-mini" id="squad-add-btn" title="Link Account / Enter Stats">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
           </button>
         </div>
@@ -191,12 +222,12 @@
     </div>
   </div>
 
-  <!-- Character / Build / Roster Inspector Modal -->
+  <!-- Character / Enka Build Inspector Modal -->
   <div class="modal-backdrop" id="inspector-modal" hidden>
     <div class="modal-panel inspector-panel" role="dialog" aria-modal="true" aria-labelledby="inspector-title">
       <div class="modal-header">
         <div>
-          <span class="modal-eyebrow" id="inspector-eyebrow">ROSTER &amp; BUILD INSPECTOR</span>
+          <span class="modal-eyebrow" id="inspector-eyebrow">ROSTER &amp; ENKA BUILD INSPECTOR</span>
           <h2 id="inspector-title">Character Details</h2>
         </div>
         <button class="modal-close-btn" id="close-inspector-btn" aria-label="Close Inspector">&times;</button>
@@ -205,7 +236,7 @@
     </div>
   </div>
 
-  <!-- Link Account / Enter Your Real Stats / Enka JSON Importer Modal -->
+  <!-- Profile / Stats Modal -->
   <div class="modal-backdrop" id="profile-modal" hidden>
     <div class="modal-panel profile-panel" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
       <div class="modal-header">
@@ -218,7 +249,7 @@
 
       <form class="modal-body profile-form" id="profile-form">
         <div class="info-callout">
-          No fake numbers are shown unless you enter your own details, import an Enka.Network JSON export, or choose <strong>Load Demo Data</strong>.
+          No fake numbers are shown unless you enter your own details, look up your Genshin UID via Enka.Network, or click <strong>Load Demo Data</strong>.
         </div>
 
         <div class="form-grid">
@@ -244,8 +275,8 @@
             <input type="text" id="input-genshin-uid" placeholder="e.g. 804192650">
           </label>
           <label class="form-field">
-            <span>Genshin AR · Abyss · Hours</span>
-            <input type="text" id="input-genshin-stats" placeholder="e.g. AR 58 · 33★ · 410h">
+            <span>Genshin Notes / Hours</span>
+            <input type="text" id="input-genshin-stats" placeholder="e.g. 410h">
           </label>
 
           <label class="form-field">
@@ -269,10 +300,10 @@
 
         <div class="enka-import-box">
           <div class="enka-import-head">
-            <strong>Import Real Enka.Network Showcase JSON (Genshin)</strong>
-            <span class="enka-hint">Open <code>https://enka.network/api/uid/YOUR_UID/</code> in a tab and paste JSON below (direct browser fetch is blocked by Enka CORS).</span>
+            <strong>Paste Enka.Network UID JSON (Optional)</strong>
+            <span class="enka-hint">Or use the UID Lookup bar directly inside the Genshin Impact tab.</span>
           </div>
-          <textarea id="input-enka-json" rows="3" placeholder='Optional: Paste JSON from enka.network/api/uid/YOUR_UID/ to auto-populate real AR, nickname, Abyss floor, and showcased characters...'></textarea>
+          <textarea id="input-enka-json" rows="3" placeholder='Paste JSON from https://enka.network/api/uid/YOUR_UID/ to load full public profile, namecard, Abyss, Theater, weapons &amp; artifacts...'></textarea>
         </div>
 
         <div class="form-actions">

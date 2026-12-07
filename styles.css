@@ -52,26 +52,55 @@ button {
 }
 
 .app-stage {
+  position: relative;
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 24px;
+  overflow: hidden;
+  transition: background 0.6s ease;
+}
+
+.app-stage.is-genshin-sky {
+  background: linear-gradient(180deg, #1b2f5b 0%, #3767a6 45%, #8ec2e8 78%, #f8dec0 100%);
+}
+
+.genshin-sky-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.55s ease;
+  z-index: 0;
+}
+
+.app-stage.is-genshin-sky .genshin-sky-canvas {
+  opacity: 1;
 }
 
 .dashboard-shell {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 1380px;
   min-height: 780px;
-  background: linear-gradient(155deg, #4b1b20 0%, #3d1418 55%, #321014 100%);
+  background: linear-gradient(155deg, rgba(75, 27, 32, 0.94) 0%, rgba(61, 20, 24, 0.95) 55%, rgba(50, 16, 20, 0.96) 100%);
+  backdrop-filter: blur(10px);
   border-radius: var(--radius-shell);
-  border: 1px solid rgba(255, 215, 210, 0.14);
+  border: 1px solid rgba(255, 215, 210, 0.16);
   box-shadow: var(--shadow-shell);
   display: grid;
   grid-template-columns: 76px minmax(0, 1fr) 84px;
   gap: 20px;
   padding: 24px 22px 24px 18px;
-  position: relative;
+}
+
+.app-stage.is-genshin-sky .dashboard-shell {
+  background: linear-gradient(155deg, rgba(44, 24, 48, 0.78) 0%, rgba(30, 18, 38, 0.82) 55%, rgba(22, 13, 28, 0.86) 100%);
+  border-color: rgba(210, 232, 255, 0.24);
 }
 
 /* ==================== Left Rail ==================== */
@@ -1583,4 +1612,185 @@ button {
   .search-box {
     width: 100%;
   }
+}
+
+/* ==================== Genshin Enka UID Lookup & Namecard ==================== */
+.hero-namecard-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.hero-namecard-bg.is-visible {
+  opacity: 0.38;
+}
+
+.enka-uid-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.enka-uid-bar[hidden] {
+  display: none;
+}
+
+.enka-uid-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(16, 8, 22, 0.58);
+  border: 1px solid rgba(190, 224, 255, 0.28);
+  border-radius: 999px;
+  padding: 4px 4px 4px 14px;
+  max-width: 420px;
+}
+
+.enka-uid-form input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 0.82rem;
+  color: #fff;
+}
+
+.enka-uid-form input::placeholder {
+  color: rgba(235, 245, 255, 0.68);
+}
+
+.enka-fetch-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #f6e4b6;
+  color: #211216;
+  font-size: 0.76rem;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.enka-fetch-btn:hover {
+  transform: scale(1.03);
+  background: #fff2cf;
+}
+
+.enka-cors-assist {
+  background: rgba(15, 8, 22, 0.78);
+  border: 1px solid rgba(246, 228, 182, 0.3);
+  border-radius: 16px;
+  padding: 10px 12px;
+  max-width: 450px;
+  font-size: 0.74rem;
+  color: #f3e8e6;
+}
+
+.enka-cors-assist[hidden] {
+  display: none;
+}
+
+.enka-assist-top {
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.enka-assist-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.enka-open-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 11px;
+  border-radius: 10px;
+  background: #4b8fe2;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.72rem;
+}
+
+.enka-assist-actions input {
+  flex: 1;
+  min-width: 150px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 0.72rem;
+  color: #fff;
+  outline: none;
+}
+
+/* Enka Full Inspector Icons & Stat Rows */
+.enka-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.enka-stat-item {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-wine);
+  border-radius: 10px;
+  padding: 7px 10px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+}
+
+.enka-stat-item span {
+  color: var(--text-soft);
+}
+
+.enka-stat-item strong {
+  color: var(--cream-pill);
+}
+
+.enka-weapon-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-wine);
+  margin-bottom: 10px;
+}
+
+.enka-item-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.enka-set-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.enka-set-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(111, 179, 255, 0.16);
+  border: 1px solid rgba(111, 179, 255, 0.35);
+  color: #d7ecff;
+  font-size: 0.71rem;
+  font-weight: 700;
 }
