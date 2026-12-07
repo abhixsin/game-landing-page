@@ -55,10 +55,10 @@
     mode: "empty",
     name: "",
     games: {
-      valorant: { id: "", rankLine: "", statsLine: "", hours: 0 },
-      genshin: { id: "", statsLine: "", hours: 0, enkaProfile: null },
-      wuwa: { id: "", statsLine: "", hours: 0 },
-      nte: { id: "", statsLine: "", hours: 0 },
+      valorant: { id: "", rankLine: "", statsLine: "", hours: 0, customCharacters: [] },
+      genshin: { id: "", statsLine: "", hours: 0, enkaProfile: null, customCharacters: [] },
+      wuwa: { id: "", statsLine: "", hours: 0, customCharacters: [] },
+      nte: { id: "", statsLine: "", hours: 0, customCharacters: [] },
     },
   };
 
@@ -66,10 +66,10 @@
     mode: "demo",
     name: "DEMO PLAYER",
     games: {
-      valorant: { id: "Demo#VAL", rankLine: "Ascendant II · AP", statsLine: "1.24 K/D · 25% HS · 420h", hours: 420 },
-      genshin: { id: "800000001", statsLine: "AR 60 · Abyss 12-3 · 610h", hours: 610, enkaProfile: null },
-      wuwa: { id: "900000001", statsLine: "UL 70 · ToA 30/30 · 280h", hours: 280 },
-      nte: { id: "770000001", statsLine: "Lv 52 · Rank S · 140h", hours: 140 },
+      valorant: { id: "Demo#VAL", rankLine: "Ascendant II · AP", statsLine: "1.24 K/D · 25% HS · 420h", hours: 420, customCharacters: [] },
+      genshin: { id: "800000001", statsLine: "AR 60 · Abyss 12-3 · 610h", hours: 610, enkaProfile: null, customCharacters: [] },
+      wuwa: { id: "900000001", statsLine: "UL 70 · ToA 30/30 · 280h", hours: 280, customCharacters: [] },
+      nte: { id: "770000001", statsLine: "Lv 52 · Rank S · 140h", hours: 140, customCharacters: [] },
     },
   };
 
@@ -229,6 +229,10 @@
     enkaAssistMsg: document.getElementById("enka-assist-msg"),
     enkaDirectLink: document.getElementById("enka-direct-link"),
     enkaInlinePaste: document.getElementById("enka-inline-paste"),
+    gameUidBar: document.getElementById("game-uid-bar"),
+    gameUidForm: document.getElementById("game-uid-form"),
+    gameUidInput: document.getElementById("game-uid-input"),
+    gameStatsInput: document.getElementById("game-stats-input"),
     heroQuickStats: document.getElementById("hero-quick-stats"),
     heroAvatarCluster: document.getElementById("hero-avatar-cluster"),
     heroCtaLabel: document.getElementById("hero-cta-label"),
@@ -270,6 +274,16 @@
     inputNteUid: document.getElementById("input-nte-uid"),
     inputNteStats: document.getElementById("input-nte-stats"),
     inputEnkaJson: document.getElementById("input-enka-json"),
+    characterModal: document.getElementById("character-modal"),
+    characterModalEyebrow: document.getElementById("character-modal-eyebrow"),
+    characterForm: document.getElementById("character-form"),
+    charPresetSelect: document.getElementById("char-preset-select"),
+    charNameInput: document.getElementById("char-name-input"),
+    charLevelInput: document.getElementById("char-level-input"),
+    charSeqInput: document.getElementById("char-seq-input"),
+    charWeaponInput: document.getElementById("char-weapon-input"),
+    charStatsInput: document.getElementById("char-stats-input"),
+    charNotesInput: document.getElementById("char-notes-input"),
     toastStack: document.getElementById("toast-stack"),
   };
 
@@ -879,7 +893,7 @@
     return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
   }
 
-  function getActiveRoster(gameId) {
+  function getBaseRosterOnly(gameId) {
     if (gameId === "valorant" && state.assets.valorantAgents.length > 0) {
       return state.assets.valorantAgents.map((a) => ({
         id: a.uuid,
@@ -950,9 +964,37 @@
         portrait: apiPortrait || fallbackPort,
         icon: apiPortrait || fallbackIcon,
         fallbackPortrait: fallbackPort,
-        badge: r.role.split("·")[0].trim().slice(0, 6),
+        badge: r.role.split("·")[0].trim(),
       };
     });
+  }
+
+  function getActiveRoster(gameId) {
+    const base = getBaseRosterOnly(gameId);
+    const customList = Array.isArray(state.user.games[gameId]?.customCharacters)
+      ? state.user.games[gameId].customCharacters
+      : [];
+    if (customList.length === 0) return base;
+
+    const customMapped = customList.map((c) => {
+      const matched = base.find((b) => b.name.toLowerCase() === c.name.toLowerCase());
+      const fallbackPort = matched ? matched.portrait : makeVectorPortraitDataUri({ name: c.name, colorA: BASE_GAMES[gameId].accent, colorB: "#1a1228" });
+      return {
+        ...(matched || {}),
+        id: c.id,
+        name: c.name,
+        role: c.level || (matched ? matched.role : "Custom Build"),
+        desc: [c.weapon, c.stats, c.notes].filter(Boolean).join(" · ") || (matched ? matched.desc : "Added to your showcase"),
+        portrait: (matched && matched.portrait) || fallbackPort,
+        icon: (matched && matched.icon) || fallbackPort,
+        fallbackPortrait: (matched && matched.fallbackPortrait) || fallbackPort,
+        badge: c.seq || "YOURS",
+        customBuild: c,
+      };
+    });
+
+    const customNames = new Set(customMapped.map((c) => c.name.toLowerCase()));
+    return [...customMapped, ...base.filter((b) => !customNames.has(b.name.toLowerCase()))];
   }
 
   function svgFallbackArtwork(gameId, name) {
@@ -1001,12 +1043,25 @@
       els.heroNamecardBg.classList.remove("is-visible");
     }
 
-    // Show UID-only Enka lookup bar in Genshin tab
+    // Show Enka UID lookup bar in Genshin, and inline UID/Stats bar in WuWa, NTE & Valorant
     els.enkaUidBar.hidden = game.id !== "genshin";
+    els.gameUidBar.hidden = game.id === "genshin";
     if (game.id === "genshin") {
       if (userGame.id && !els.enkaUidInput.value) els.enkaUidInput.value = userGame.id;
     } else {
       els.enkaCorsAssist.hidden = true;
+      els.gameUidInput.value = userGame.id || "";
+      els.gameStatsInput.value = game.id === "valorant" ? userGame.rankLine || userGame.statsLine || "" : userGame.statsLine || "";
+      if (game.id === "wuwa") {
+        els.gameUidInput.placeholder = "Enter WuWa UID (e.g. 901482311)";
+        els.gameStatsInput.placeholder = "UL 70 · ToA 30/30 · 280h";
+      } else if (game.id === "nte") {
+        els.gameUidInput.placeholder = "Enter NTE UID (e.g. 770194520)";
+        els.gameStatsInput.placeholder = "Lv 52 · Rank S · 140h";
+      } else {
+        els.gameUidInput.placeholder = "Enter Riot ID (e.g. Abhi#IND)";
+        els.gameStatsInput.placeholder = "Ascendant II · 1.2 K/D · 320h";
+      }
     }
 
     if (enka) {
@@ -1446,19 +1501,41 @@
             .join("")}
         </div>
       `;
+    } else if (char.customBuild) {
+      const cb = char.customBuild;
+      rightPaneHtml = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
+          <h3 style="margin:0;font-size:1rem;">Your Added Build</h3>
+          <button class="btn-secondary" data-delete-custom-char="${cb.id}" style="padding:5px 12px;font-size:0.74rem;">Remove</button>
+        </div>
+        <div class="artifact-list">
+          <div class="artifact-card">
+            <div class="artifact-head"><strong>Weapon / Loadout</strong><span class="cv-pill">${cb.seq || "Custom"}</span></div>
+            <div style="font-size:0.84rem;color:var(--cream-pill);font-weight:700;">${cb.weapon || "Not specified"}</div>
+          </div>
+          <div class="artifact-card">
+            <div class="artifact-head"><strong>Combat Stats</strong><span class="cv-pill">${cb.level || "Lv.--"}</span></div>
+            <div style="font-size:0.82rem;color:var(--text-soft);">${cb.stats || "No stats entered"}</div>
+          </div>
+          <div class="artifact-card">
+            <div class="artifact-head"><strong>Echoes / Set / Notes</strong></div>
+            <div style="font-size:0.82rem;color:var(--text-soft);">${cb.notes || "No notes added"}</div>
+          </div>
+        </div>
+      `;
     } else {
       rightPaneHtml = `
         <h3 style="margin:0 0 10px;font-size:0.96rem;">Abilities &amp; Personal Build</h3>
         ${
           char.abilities && char.abilities.length > 0
-            ? `<div class="ability-row">${char.abilities.map((ab) => `<span class="ability-pill"><img src="${ab.displayIcon}" alt="">${ab.displayName}</span>`).join("")}</div>`
+            ? `<div class="ability-row">${char.abilities.map((ab) => `<span class="ability-pill"><img referrerpolicy="no-referrer" src="${ab.displayIcon}" alt="">${ab.displayName}</span>`).join("")}</div>`
             : ""
         }
         <div class="info-callout" style="margin-top:14px;">
           ${
             game.id === "genshin"
               ? "Enter your Genshin UID in the hero bar to load your real Enka.Network character builds, artifacts, weapons &amp; Crit Value."
-              : "Showing official character details only — no fake stats are fabricated until you enter yours."
+              : "Click <strong>+ Add Character</strong> in the showcase header to save your own build, stats, weapon &amp; echoes for this character."
           }
         </div>
       `;
@@ -1593,6 +1670,13 @@
       state.assets.wuwaPortraits = extractFandomPortraits(wwRes);
       state.assets.ntePortraits = extractFandomPortraits(nteRes);
 
+      // Preload WuWa and NTE portraits in background so switching tabs is instant
+      [...Object.values(state.assets.wuwaPortraits), ...Object.values(state.assets.ntePortraits)].forEach((src) => {
+        const pre = new Image();
+        pre.referrerPolicy = "no-referrer";
+        pre.src = src;
+      });
+
       renderAll();
     } catch {
       // Fallback visuals remain active if offline
@@ -1631,7 +1715,100 @@
         const uid = state.user.games[state.activeGameId].id;
         if (uid && navigator.clipboard) navigator.clipboard.writeText(uid).catch(() => {});
         showToast(uid ? `Copied ID: ${uid}` : "No ID saved yet");
+        return;
       }
+
+      const delBtn = e.target.closest("[data-delete-custom-char]");
+      if (delBtn) {
+        const cid = delBtn.getAttribute("data-delete-custom-char");
+        const g = state.user.games[state.activeGameId];
+        if (g && Array.isArray(g.customCharacters)) {
+          g.customCharacters = g.customCharacters.filter((c) => c.id !== cid);
+          saveUserData(state.user);
+          els.inspectorModal.hidden = true;
+          renderAll();
+          showToast("Removed character from your showcase");
+        }
+      }
+    });
+
+    els.gameUidForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const gid = state.activeGameId;
+      const uidVal = els.gameUidInput.value.trim();
+      const statsVal = els.gameStatsInput.value.trim();
+      const gObj = state.user.games[gid];
+      gObj.id = uidVal;
+      if (gid === "valorant") {
+        gObj.rankLine = statsVal;
+        gObj.statsLine = statsVal;
+      } else {
+        gObj.statsLine = statsVal;
+      }
+      gObj.hours = parseHoursFromText(statsVal);
+      state.user.mode = "custom";
+      saveUserData(state.user);
+      renderAll();
+      showToast(`Saved ${BASE_GAMES[gid].name} UID${uidVal ? `: ${uidVal}` : ""}`);
+    });
+
+    const openCharacterModal = () => {
+      const game = BASE_GAMES[state.activeGameId];
+      const base = getBaseRosterOnly(game.id);
+      els.characterModalEyebrow.textContent = `${game.name.toUpperCase()} · ADD TO SHOWCASE`;
+      els.charPresetSelect.innerHTML =
+        `<option value="">-- Custom Character --</option>` +
+        base.map((c) => `<option value="${c.name}">${c.name} (${c.role})</option>`).join("");
+      els.charNameInput.value = base[0] ? base[0].name : "";
+      els.charPresetSelect.value = base[0] ? base[0].name : "";
+      els.charLevelInput.value = base[0] ? base[0].role : "Lv.90";
+      els.charSeqInput.value = game.id === "wuwa" ? "S0" : game.id === "nte" ? "E0" : game.id === "genshin" ? "C0" : "Main";
+      els.charWeaponInput.value = "";
+      els.charStatsInput.value = "";
+      els.charNotesInput.value = "";
+      els.characterModal.hidden = false;
+    };
+
+    els.charPresetSelect.addEventListener("change", () => {
+      const name = els.charPresetSelect.value;
+      if (!name) return;
+      const base = getBaseRosterOnly(state.activeGameId);
+      const found = base.find((c) => c.name === name);
+      if (found) {
+        els.charNameInput.value = found.name;
+        els.charLevelInput.value = found.role;
+      }
+    });
+
+    document.getElementById("add-character-btn").addEventListener("click", openCharacterModal);
+    document.getElementById("close-character-btn").addEventListener("click", () => (els.characterModal.hidden = true));
+    document.getElementById("cancel-character-btn").addEventListener("click", () => (els.characterModal.hidden = true));
+    els.characterModal.addEventListener("click", (e) => {
+      if (e.target === els.characterModal) els.characterModal.hidden = true;
+    });
+
+    els.characterForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = els.charNameInput.value.trim();
+      if (!name) return;
+      const gid = state.activeGameId;
+      if (!Array.isArray(state.user.games[gid].customCharacters)) {
+        state.user.games[gid].customCharacters = [];
+      }
+      state.user.games[gid].customCharacters.unshift({
+        id: `custom-${Date.now()}`,
+        name,
+        level: els.charLevelInput.value.trim(),
+        seq: els.charSeqInput.value.trim() || "YOURS",
+        weapon: els.charWeaponInput.value.trim(),
+        stats: els.charStatsInput.value.trim(),
+        notes: els.charNotesInput.value.trim(),
+      });
+      state.user.mode = "custom";
+      saveUserData(state.user);
+      els.characterModal.hidden = true;
+      renderAll();
+      showToast(`Added ${name} to your ${BASE_GAMES[gid].name} showcase!`);
     });
 
     els.enkaUidForm.addEventListener("submit", (e) => {
@@ -1797,6 +1974,7 @@
       if (e.key === "Escape") {
         els.inspectorModal.hidden = true;
         els.profileModal.hidden = true;
+        els.characterModal.hidden = true;
       }
     });
   }

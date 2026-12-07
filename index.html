@@ -126,6 +126,15 @@
                   </div>
                 </div>
 
+                <!-- Quick UID / Riot ID Bar (Shown for WuWa, NTE, Valorant) -->
+                <div class="enka-uid-bar" id="game-uid-bar" hidden>
+                  <form class="game-uid-form" id="game-uid-form">
+                    <input type="text" id="game-uid-input" placeholder="Enter UID..." aria-label="Game UID or Riot ID">
+                    <input type="text" id="game-stats-input" placeholder="Rank / Lv / Hours..." aria-label="Quick stats">
+                    <button type="submit" class="enka-fetch-btn" id="game-uid-save-btn">Save UID</button>
+                  </form>
+                </div>
+
                 <div class="hero-quick-stats" id="hero-quick-stats"></div>
 
                 <div class="hero-footer-row">
@@ -147,7 +156,10 @@
             <section class="showcase-section">
               <div class="section-header">
                 <h2 id="showcase-heading">Agents &amp; Visual Roster</h2>
-                <button class="see-more-btn" id="see-more-showcase-btn">View All</button>
+                <div class="section-header-actions">
+                  <button class="add-char-pill" id="add-character-btn">+ Add Character</button>
+                  <button class="see-more-btn" id="see-more-showcase-btn">View All</button>
+                </div>
               </div>
 
               <div class="showcase-strip-wrap">
@@ -309,6 +321,55 @@
           <button type="button" class="btn-secondary" id="clear-all-data-btn">Clear My Data</button>
           <button type="button" class="btn-secondary" id="load-demo-btn">Load Demo Data</button>
           <button type="submit" class="btn-primary">Save My Stats</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Character to Showcase Modal -->
+  <div class="modal-backdrop" id="character-modal" hidden>
+    <div class="modal-panel profile-panel" role="dialog" aria-modal="true" aria-labelledby="character-modal-title">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow" id="character-modal-eyebrow">SHOWCASE BUILDER</span>
+          <h2 id="character-modal-title">Add Character to Your Showcase</h2>
+        </div>
+        <button class="modal-close-btn" id="close-character-btn" aria-label="Close Character Modal">&times;</button>
+      </div>
+      <form class="modal-body profile-form" id="character-form">
+        <div class="form-grid">
+          <label class="form-field">
+            <span>Select Roster Character</span>
+            <select id="char-preset-select"></select>
+          </label>
+          <label class="form-field">
+            <span>Character Name</span>
+            <input type="text" id="char-name-input" placeholder="e.g. Jinhsi or Mint" required>
+          </label>
+          <label class="form-field">
+            <span>Level / Role</span>
+            <input type="text" id="char-level-input" placeholder="e.g. Lv.90 · Spectro">
+          </label>
+          <label class="form-field">
+            <span>Sequence / Constellation / Rank</span>
+            <input type="text" id="char-seq-input" placeholder="e.g. S1 or E2 or C2">
+          </label>
+          <label class="form-field">
+            <span>Weapon / Arc / Loadout</span>
+            <input type="text" id="char-weapon-input" placeholder="e.g. Ages of Harvest R1">
+          </label>
+          <label class="form-field">
+            <span>Key Stats (CR / CD / ATK / K/D)</span>
+            <input type="text" id="char-stats-input" placeholder="e.g. 76% CR · 272% CD · 2,350 ATK">
+          </label>
+        </div>
+        <div class="form-field" style="margin-top:12px;">
+          <span>Echo / Artifact / Build Notes</span>
+          <input type="text" id="char-notes-input" placeholder="e.g. 5pc Celestial Light · Jué 4-Cost">
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" id="cancel-character-btn">Cancel</button>
+          <button type="submit" class="btn-primary">Add to Showcase</button>
         </div>
       </form>
     </div>
