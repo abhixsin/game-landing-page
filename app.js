@@ -1045,7 +1045,9 @@
 
     // Show Enka UID lookup bar in Genshin, and inline UID/Stats bar in WuWa, NTE & Valorant
     els.enkaUidBar.hidden = game.id !== "genshin";
+    els.enkaUidBar.style.display = game.id === "genshin" ? "flex" : "none";
     els.gameUidBar.hidden = game.id === "genshin";
+    els.gameUidBar.style.display = game.id === "genshin" ? "none" : "flex";
     if (game.id === "genshin") {
       if (userGame.id && !els.enkaUidInput.value) els.enkaUidInput.value = userGame.id;
     } else {
