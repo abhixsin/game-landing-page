@@ -1,700 +1,287 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="AETHERFALL: Echoes of Orion — A next-gen sci-fi cyber-fantasy action RPG. Explore fractured worlds, master Aethertech classes, and pre-register for the Closed Beta." />
-  <title>AETHERFALL: Echoes of Orion | Sci-Fi Action RPG</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS // Multi-Game Stats &amp; Showcase Hub (Valorant · Genshin · WuWa · NTE)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-
-  <!-- Sticky Glassmorphic Navbar -->
-  <header class="navbar" id="navbar">
-    <div class="nav-inner container">
-      <a href="#hero" class="brand" aria-label="Aetherfall Home">
-        <svg class="brand-emblem" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
-          <defs>
-            <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#38f9ff" />
-              <stop offset="100%" stop-color="#a855f7" />
-            </linearGradient>
-          </defs>
-          <polygon points="20,2 37,12 37,28 20,38 3,28 3,12" fill="none" stroke="url(#brandGrad)" stroke-width="2.2" />
-          <polygon points="20,8 29,29 20,24 11,29" fill="url(#brandGrad)" opacity="0.9" />
-          <circle cx="20" cy="18" r="2.5" fill="#ffb84d" />
-        </svg>
-        <span class="brand-text">
-          <strong>AETHERFALL</strong>
-          <small>ECHOES OF ORION</small>
-        </span>
-      </a>
-
-      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
-        <a href="#world">World</a>
-        <a href="#classes">Vanguards</a>
-        <a href="#combat">Combat</a>
-        <a href="#specs">Specs</a>
-      </nav>
-
-      <div class="nav-actions">
-        <a href="#preregister" class="btn btn-primary btn-sm">Pre-Register</a>
-        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
-          <span></span>
-          <span></span>
-          <span></span>
+  <div class="app-stage">
+    <div class="dashboard-shell" id="dashboard-shell">
+      <!-- Left Navigation Rail -->
+      <aside class="left-rail" aria-label="Primary Navigation">
+        <button class="brand-logo" id="brand-reset" title="Reset to Overview">
+          <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M8 28V8L16.5 21.5L13 28H8Z" fill="#fff5f5"/>
+            <path d="M28 8V28L19.5 14.5L23 8H28Z" fill="#ff6b63"/>
+            <path d="M13.5 8H19.5L22.5 28H16.5L13.5 8Z" fill="#fce7e5" opacity="0.9"/>
+          </svg>
         </button>
-      </div>
-    </div>
 
-    <!-- Animated Scroll Progress Bar -->
-    <div class="scroll-progress-track" aria-hidden="true">
-      <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
-    </div>
-  </header>
+        <nav class="rail-nav" aria-label="Game Views">
+          <button class="rail-btn is-active" data-nav="overview" title="Dashboard Overview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+          </button>
+          <button class="rail-btn" data-game-shortcut="valorant" title="Valorant Tracker">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M17.5 13h.01"/></svg>
+          </button>
+          <button class="rail-btn" data-game-shortcut="genshin" title="Genshin Impact (Enka Showcase)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+          </button>
+          <button class="rail-btn" data-game-shortcut="wuwa" title="Wuthering Waves">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+          <button class="rail-btn" data-game-shortcut="nte" title="NTE: Neverness to Everness">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </button>
+          <button class="rail-btn" id="open-full-stats-btn" title="Detailed Tracker / Enka Card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          </button>
+        </nav>
 
-  <!-- Mobile Navigation Drawer -->
-  <div class="mobile-drawer" id="mobile-drawer" hidden>
-    <nav aria-label="Mobile Navigation">
-      <a href="#world" class="drawer-link">World &amp; Lore</a>
-      <a href="#classes" class="drawer-link">Playable Vanguards</a>
-      <a href="#combat" class="drawer-link">Combat Mechanics</a>
-      <a href="#specs" class="drawer-link">System Specs</a>
-      <a href="#preregister" class="btn btn-primary drawer-cta">Pre-Register for Beta</a>
-    </nav>
+        <button class="rail-add-btn" id="open-uid-modal-btn" title="Link UID / Edit Player Profile" aria-label="Link UID or Edit Profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="main-workspace">
+        <!-- Header Bar -->
+        <header class="topbar">
+          <div class="greeting-block">
+            <span class="greeting-prefix" id="greeting-prefix">Good evening,</span>
+            <button class="greeting-name-btn" id="edit-profile-trigger" title="Click to switch or edit player profile">
+              <span id="player-display-name">ABHISHEK</span>
+              <span class="uid-pill" id="active-uid-pill">#IND</span>
+            </button>
+          </div>
+
+          <div class="topbar-actions">
+            <div class="search-box">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input type="text" id="global-search" placeholder="Search character, weapon, UID..." aria-label="Search characters, weapons, or stats">
+              <button class="search-clear" id="search-clear-btn" hidden aria-label="Clear search">&times;</button>
+            </div>
+
+            <button class="icon-circle-btn" id="sync-profile-btn" title="Edit / Sync Game UIDs" aria-label="Edit or Sync Game UIDs">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </button>
+
+            <button class="icon-circle-btn has-dot" id="alerts-btn" title="Season &amp; Patch Notifications" aria-label="Notifications">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- Content Grid: Center + Right Column -->
+        <div class="content-columns">
+          <!-- Center Column -->
+          <section class="center-column">
+            <!-- Hero Featured Game Stats Card -->
+            <article class="hero-card" id="hero-card">
+              <div class="hero-bg-glow"></div>
+              <div class="hero-dots" id="hero-dots" role="tablist" aria-label="Switch featured game"></div>
+
+              <div class="hero-left">
+                <div class="hero-badges">
+                  <span class="pill-badge pill-cream" id="hero-status-pill">
+                    <span class="flame-dot" aria-hidden="true">🔥</span>
+                    <span id="hero-badge-text">Live Rank</span>
+                  </span>
+                  <span class="platform-chip" id="hero-platform-1" title="Account Region / Server">AP</span>
+                  <span class="platform-chip" id="hero-platform-2" title="Season / Version">V25</span>
+                </div>
+
+                <h1 class="hero-title" id="hero-title">Valorant</h1>
+                <p class="hero-subtitle" id="hero-summary">
+                  Ascendant II (78 RR) · Peak Immortal I · 1.28 K/D · 26.4% Headshot across 142 ranked matches this Act.
+                </p>
+
+                <div class="hero-quick-stats" id="hero-quick-stats">
+                  <!-- Populated dynamically -->
+                </div>
+
+                <div class="hero-footer-row">
+                  <div class="avatar-cluster" id="hero-avatar-cluster" aria-hidden="true"></div>
+                  <button class="hero-cta-pill" id="hero-inspect-btn">
+                    <span class="cta-icon-dot">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+                    </span>
+                    <span id="hero-cta-label">+53 Matches</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Overlapping Hero Artwork (SVG stylized character breaking past top/right edge) -->
+              <div class="hero-artwork" id="hero-artwork" aria-hidden="true"></div>
+            </article>
+
+            <!-- Showcase Section (styled like "New Games" row) -->
+            <section class="showcase-section">
+              <div class="section-header">
+                <h2 id="showcase-heading">Agent &amp; Character Showcase</h2>
+                <button class="see-more-btn" id="see-more-showcase-btn">See More</button>
+              </div>
+
+              <div class="showcase-strip-wrap">
+                <div class="showcase-strip" id="showcase-strip">
+                  <!-- Populated dynamically -->
+                </div>
+                <button class="strip-next-btn" id="strip-next-btn" aria-label="Next showcase card">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </div>
+            </section>
+
+            <!-- Bottom Activity Banner (styled like "Last Downloads") -->
+            <section class="activity-section">
+              <div class="section-header">
+                <h2 id="activity-heading">Recent Match &amp; Endgame Log</h2>
+                <button class="see-more-btn" id="see-more-activity-btn">See More</button>
+              </div>
+
+              <div class="activity-card" id="activity-card">
+                <!-- Populated dynamically -->
+              </div>
+            </section>
+          </section>
+
+          <!-- Right Column: Game Switcher + Your Statistic Ring -->
+          <aside class="right-column">
+            <!-- Stacked Game Cards -->
+            <div class="game-switcher-list" id="game-switcher-list" role="listbox" aria-label="Select Game Profile">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Your Statistic Card -->
+            <section class="stats-card" aria-labelledby="stats-heading">
+              <div class="stats-header">
+                <h2 id="stats-heading">Your Statistic</h2>
+                <button class="stats-arrow-btn" id="stats-breakdown-btn" title="Open Full Stats Breakdown" aria-label="Open Full Stats Breakdown">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+
+              <div class="blob-ring-stage" id="blob-ring-stage">
+                <div class="blob-layer blob-1"></div>
+                <div class="blob-layer blob-2"></div>
+                <div class="blob-layer blob-3"></div>
+                <div class="blob-center">
+                  <span class="blob-caption" id="blob-caption">Total hours</span>
+                  <strong class="blob-value" id="total-hours-value">2,310h</strong>
+                  <span class="blob-sub" id="blob-sub-label">4 Active Games</span>
+                </div>
+              </div>
+
+              <div class="mini-game-hours" id="mini-game-hours">
+                <!-- Populated dynamically -->
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+
+      <!-- Far-Right Squad & Online Friends Rail -->
+      <aside class="squad-rail" aria-label="Squad and Co-op Friends">
+        <button class="squad-self-avatar" id="squad-self-btn" title="Your Profile Status: Online">
+          <div class="avatar-svg" id="self-avatar-slot"></div>
+          <span class="status-dot online"></span>
+        </button>
+
+        <div class="squad-group-card">
+          <div class="squad-group-head" title="Party &amp; Co-op Friends">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="squad-avatars" id="squad-friends-list">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <div class="squad-group-card compact">
+          <div class="squad-group-head" title="Active Lobbies">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+          </div>
+          <div class="squad-avatars" id="squad-lobbies-list">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </aside>
+    </div>
   </div>
 
-  <main id="main-content">
-    <!-- Multi-Layer Parallax Hero -->
-    <section class="hero" id="hero">
-      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
-
-      <div class="parallax-scene" id="parallax-scene" aria-hidden="true">
-        <!-- Layer 1: Deep Nebula & Shattered Moon -->
-        <div class="parallax-layer layer-sky" data-depth="0.08" data-speed="0.15">
-          <div class="nebula-glow nebula-cyan"></div>
-          <div class="nebula-glow nebula-violet"></div>
-          <svg class="hero-celestial-svg" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <radialGradient id="moonGrad" cx="40%" cy="35%" r="65%">
-                <stop offset="0%" stop-color="#8be9ff" stop-opacity="0.95" />
-                <stop offset="45%" stop-color="#3b5bdb" stop-opacity="0.65" />
-                <stop offset="100%" stop-color="#090b1a" stop-opacity="0.1" />
-              </radialGradient>
-              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#38f9ff" stop-opacity="0" />
-                <stop offset="50%" stop-color="#38f9ff" stop-opacity="0.6" />
-                <stop offset="100%" stop-color="#ffb84d" stop-opacity="0" />
-              </linearGradient>
-            </defs>
-            <circle cx="1060" cy="210" r="125" fill="url(#moonGrad)" />
-            <path d="M980 120 L1025 180 L1010 220 L1075 290" stroke="#090b1a" stroke-width="6" fill="none" opacity="0.7" />
-            <ellipse cx="1060" cy="215" rx="235" ry="42" transform="rotate(-18 1060 215)" fill="none" stroke="url(#ringGrad)" stroke-width="3" />
-            <ellipse cx="1060" cy="215" rx="260" ry="52" transform="rotate(-18 1060 215)" fill="none" stroke="#a855f7" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="10 14" />
-          </svg>
-        </div>
-
-        <!-- Layer 2: Distant Jagged Ridges & Orbital Spires -->
-        <div class="parallax-layer layer-mountains" data-depth="0.18" data-speed="0.32">
-          <svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice">
-            <defs>
-              <linearGradient id="ridgeBack" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#1c254a" />
-                <stop offset="100%" stop-color="#090b16" />
-              </linearGradient>
-            </defs>
-            <path d="M0,620 L140,470 L270,545 L420,395 L560,510 L710,430 L880,530 L1040,360 L1210,490 L1340,420 L1440,510 L1440,800 L0,800 Z" fill="url(#ridgeBack)" opacity="0.88" />
-            <!-- Distant Spire Silhouettes -->
-            <polygon points="220,520 236,300 252,520" fill="#172042" />
-            <polygon points="1180,475 1198,255 1216,475" fill="#172042" />
-            <line x1="236" y1="310" x2="236" y2="495" stroke="#38f9ff" stroke-width="1.5" stroke-opacity="0.45" />
-            <line x1="1198" y1="265" x2="1198" y2="455" stroke="#a855f7" stroke-width="1.5" stroke-opacity="0.45" />
-          </svg>
-        </div>
-
-        <!-- Layer 3: Glowing Aether Monolith & Floating Shards -->
-        <div class="parallax-layer layer-monolith" data-depth="0.32" data-speed="0.5">
-          <svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice">
-            <defs>
-              <linearGradient id="monolithBody" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#141c38" />
-                <stop offset="60%" stop-color="#0a0e20" />
-                <stop offset="100%" stop-color="#050711" />
-              </linearGradient>
-              <linearGradient id="beamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#38f9ff" stop-opacity="0" />
-                <stop offset="50%" stop-color="#38f9ff" stop-opacity="0.55" />
-                <stop offset="100%" stop-color="#38f9ff" stop-opacity="0" />
-              </linearGradient>
-            </defs>
-            <!-- Vertical Aether Beam -->
-            <rect x="708" y="40" width="24" height="580" fill="url(#beamGrad)" />
-            <!-- Central Monolith -->
-            <polygon points="720,130 785,260 765,670 675,670 655,260" fill="url(#monolithBody)" stroke="#38f9ff" stroke-opacity="0.45" stroke-width="1.5" />
-            <!-- Glowing Runes inside Monolith -->
-            <polygon points="720,185 740,255 720,335 700,255" fill="none" stroke="#38f9ff" stroke-width="2" />
-            <line x1="720" y1="345" x2="720" y2="540" stroke="#ffb84d" stroke-width="2.5" stroke-dasharray="12 8" />
-            <circle cx="720" cy="255" r="9" fill="#38f9ff" />
-            <!-- Floating Shards -->
-            <polygon points="560,290 582,250 595,305" fill="#182347" stroke="#38f9ff" stroke-width="1.2" class="float-shard" />
-            <polygon points="870,240 900,210 890,275" fill="#182347" stroke="#a855f7" stroke-width="1.2" class="float-shard" />
-            <polygon points="615,410 632,375 645,420" fill="#182347" stroke="#ffb84d" stroke-width="1.2" class="float-shard" />
-            <polygon points="825,385 848,360 855,405" fill="#182347" stroke="#38f9ff" stroke-width="1.2" class="float-shard" />
-          </svg>
-        </div>
-
-        <!-- Layer 4: Foreground Cyber-Ruins & Mist -->
-        <div class="parallax-layer layer-foreground" data-depth="0.48" data-speed="0.72">
-          <svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice">
-            <path d="M0,710 L110,635 L180,665 L290,610 L420,695 L590,660 L720,685 L890,640 L1050,690 L1210,615 L1340,655 L1440,620 L1440,800 L0,800 Z" fill="#050711" />
-            <!-- Cyber Ruin Pylons -->
-            <polygon points="70,730 95,540 130,540 155,730" fill="#070a18" stroke="#38f9ff" stroke-opacity="0.25" />
-            <polygon points="1285,730 1315,520 1355,520 1380,730" fill="#070a18" stroke="#a855f7" stroke-opacity="0.25" />
-            <line x1="112" y1="560" x2="112" y2="690" stroke="#38f9ff" stroke-width="2" stroke-opacity="0.5" />
-            <line x1="1335" y1="540" x2="1335" y2="680" stroke="#a855f7" stroke-width="2" stroke-opacity="0.5" />
-          </svg>
-          <div class="hero-horizon-mist"></div>
-        </div>
-      </div>
-
-      <!-- Hero Copy & CTA -->
-      <div class="hero-content container">
-        <div class="hero-badge hero-anim">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span>CLOSED BETA // <strong id="countdown-timer">14D : 08H : 42M : 19S</strong></span>
-        </div>
-
-        <p class="hero-kicker hero-anim">AETHERFORGE STUDIOS PRESENTS</p>
-        <h1 class="hero-title hero-anim">
-          AETHERFALL
-          <span class="hero-subtitle">ECHOES OF ORION</span>
-        </h1>
-        <p class="hero-description hero-anim">
-          Shatter the celestial seal. Wield forbidden Aethertech and kinetic blades across the fractured spires of Orion Prime in a high-octane sci-fi action RPG.
-        </p>
-
-        <div class="hero-cta-group hero-anim">
-          <a href="#preregister" class="btn btn-primary btn-lg">
-            <span>Pre-Register for Beta</span>
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M5 12h14M13 5l7 7-7 7" />
-            </svg>
-          </a>
-          <button type="button" class="btn btn-glass btn-lg" id="open-trailer-btn">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-              <polygon points="6,4 20,12 6,20" />
-            </svg>
-            <span>Watch Trailer</span>
-          </button>
-        </div>
-
-        <div class="hero-platforms hero-anim" aria-label="Supported Platforms">
-          <span>PC // STEAM</span>
-          <span class="divider-dot" aria-hidden="true"></span>
-          <span>PLAYSTATION 5</span>
-          <span class="divider-dot" aria-hidden="true"></span>
-          <span>XBOX SERIES X|S</span>
-        </div>
-      </div>
-
-      <a href="#world" class="scroll-cue" aria-label="Scroll to World Lore">
-        <span>SCROLL TO EXPLORE</span>
-        <span class="scroll-cue-line" aria-hidden="true"></span>
-      </a>
-    </section>
-
-    <!-- Lore & World Section -->
-    <section class="section world-section" id="world">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">01 // ORION PRIME</span>
-          <h2>A Fractured World Awakens</h2>
-          <p>
-            Three centuries after the Starcore Sundering, Orion Prime drifts between orbit and abyss. Select a sector below to inspect live telemetry and planetary lore.
-          </p>
-        </div>
-
-        <div class="world-grid">
-          <!-- Interactive Biome Selector -->
-          <div class="biome-selector reveal" role="tablist" aria-label="Planetary Realms">
-            <button type="button" class="biome-tab active" role="tab" aria-selected="true" data-biome="caelum">
-              <span class="biome-code">SECTOR 01</span>
-              <strong>Caelum Spire</strong>
-              <small>Orbital Ruins &amp; Storm Citadels</small>
-            </button>
-            <button type="button" class="biome-tab" role="tab" aria-selected="false" data-biome="vespera">
-              <span class="biome-code">SECTOR 02</span>
-              <strong>Vespera Hollow</strong>
-              <small>Bioluminescent Void Canopy</small>
-            </button>
-            <button type="button" class="biome-tab" role="tab" aria-selected="false" data-biome="pyre">
-              <span class="biome-code">SECTOR 03</span>
-              <strong>Pyre Basin</strong>
-              <small>Molten Forge &amp; Titan Wrecks</small>
-            </button>
-            <button type="button" class="biome-tab" role="tab" aria-selected="false" data-biome="nyx">
-              <span class="biome-code">SECTOR 04</span>
-              <strong>Nyx Archive</strong>
-              <small>Frozen Quantum Vaults</small>
-            </button>
-          </div>
-
-          <!-- Dynamic Biome Showcase Panel -->
-          <div class="biome-showcase glass-card reveal" id="biome-showcase" data-theme="caelum">
-            <div class="biome-visual">
-              <svg id="biome-svg" viewBox="0 0 680 340" aria-hidden="true">
-                <defs>
-                  <linearGradient id="biomeSkyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#0e1b3d" />
-                    <stop offset="100%" stop-color="#070b18" />
-                  </linearGradient>
-                  <radialGradient id="biomeOrbGrad" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#38f9ff" stop-opacity="0.9" />
-                    <stop offset="100%" stop-color="#38f9ff" stop-opacity="0" />
-                  </radialGradient>
-                </defs>
-                <rect width="680" height="340" fill="url(#biomeSkyGrad)" rx="12" />
-                <circle id="biome-orb" cx="520" cy="95" r="78" fill="url(#biomeOrbGrad)" />
-                <circle id="biome-sun" cx="520" cy="95" r="34" fill="#38f9ff" opacity="0.85" />
-                <path id="biome-back-ridge" d="M0,245 L110,175 L230,220 L355,140 L480,210 L590,155 L680,195 L680,340 L0,340 Z" fill="#122146" />
-                <path id="biome-front-ridge" d="M0,285 L95,245 L210,290 L330,235 L465,280 L585,240 L680,275 L680,340 L0,340 Z" fill="#080d1d" />
-                <polygon id="biome-monolith" points="340,85 370,155 360,295 320,295 310,155" fill="#111d3a" stroke="#38f9ff" stroke-width="1.8" />
-                <line id="biome-beam" x1="340" y1="20" x2="340" y2="275" stroke="#38f9ff" stroke-width="2" stroke-dasharray="8 6" />
-              </svg>
-              <div class="biome-telemetry-tag">
-                <span class="tag-label">THREAT LEVEL</span>
-                <strong id="biome-threat">EXTREME // IV</strong>
-              </div>
-            </div>
-
-            <div class="biome-details">
-              <div class="biome-meta">
-                <span class="meta-pill" id="biome-density">Aether Density: 94%</span>
-                <span class="meta-pill" id="biome-faction">Faction: Skyward Syndicate</span>
-              </div>
-              <h3 id="biome-title">Caelum Spire</h3>
-              <p id="biome-desc">
-                Suspended above raging ion storms, Caelum Spire houses the shattered orbital elevators of the Old Concord. Lightning arcs between floating cathedrals where rogue Wardens guard ancient Starcore relays.
-              </p>
-              <div class="biome-landmarks">
-                <span>Key Landmarks:</span>
-                <ul id="biome-landmarks-list">
-                  <li>Arc-Cathedral Zenith</li>
-                  <li>Shattered Tether Bridge</li>
-                  <li>Stormcore Observatory</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Playable Classes / Vanguards Section -->
-    <section class="section classes-section" id="classes">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">02 // PLAYABLE VANGUARDS</span>
-          <h2>Choose Your Resonance</h2>
-          <p>
-            Four specialized Vanguard frames forged from lost Starcore alloys. Switch fighters to inspect combat attributes and signature Aether abilities.
-          </p>
-        </div>
-
-        <div class="classes-layout">
-          <!-- Character Switcher -->
-          <div class="character-switcher reveal" role="tablist" aria-label="Playable Classes">
-            <button type="button" class="char-btn active" role="tab" aria-selected="true" data-class="riftblade">
-              <span class="char-avatar">V</span>
-              <span class="char-info">
-                <strong>Valen // Riftblade</strong>
-                <small>Blink Assassin</small>
-              </span>
-            </button>
-            <button type="button" class="char-btn" role="tab" aria-selected="false" data-class="weaver">
-              <span class="char-avatar">L</span>
-              <span class="char-info">
-                <strong>Lyra // Astral Weaver</strong>
-                <small>Aether Technomancer</small>
-              </span>
-            </button>
-            <button type="button" class="char-btn" role="tab" aria-selected="false" data-class="bastion">
-              <span class="char-avatar">K</span>
-              <span class="char-info">
-                <strong>Kael // Iron Bastion</strong>
-                <small>Gravitic Juggernaut</small>
-              </span>
-            </button>
-            <button type="button" class="char-btn" role="tab" aria-selected="false" data-class="ranger">
-              <span class="char-avatar">N</span>
-              <span class="char-info">
-                <strong>Nyx-7 // Chrono Ranger</strong>
-                <small>Phase Marksman</small>
-              </span>
-            </button>
-          </div>
-
-          <!-- Active Character Dossier -->
-          <div class="character-stage glass-card reveal" id="character-stage">
-            <div class="char-visual-pane">
-              <div class="char-holo-ring" aria-hidden="true"></div>
-              <svg id="char-emblem-svg" class="char-emblem-svg" viewBox="0 0 260 260" aria-hidden="true">
-                <defs>
-                  <linearGradient id="charGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#38f9ff" />
-                    <stop offset="100%" stop-color="#a855f7" />
-                  </linearGradient>
-                </defs>
-                <circle cx="130" cy="130" r="106" fill="none" stroke="url(#charGrad)" stroke-width="1.5" stroke-dasharray="10 8" />
-                <polygon points="130,32 215,82 215,178 130,228 45,178 45,82" fill="rgba(56,249,255,0.06)" stroke="url(#charGrad)" stroke-width="2" />
-                <g id="char-weapon-glyph">
-                  <path d="M85,175 L175,85 M145,75 L185,75 L185,115 M75,145 L75,185 L115,185" stroke="#38f9ff" stroke-width="5" stroke-linecap="round" fill="none" />
-                  <circle cx="130" cy="130" r="14" fill="#ffb84d" />
-                </g>
-              </svg>
-              <span class="char-role-badge" id="char-role">MELEE // BLINK ASSASSIN</span>
-            </div>
-
-            <div class="char-data-pane">
-              <div class="char-header">
-                <h3 id="char-name">Valen // Riftblade</h3>
-                <p id="char-bio">
-                  Equipped with twin phase-katana emitters, Valen folds short-range spacetime to sever enemy armor before their sensors register impact.
-                </p>
-              </div>
-
-              <!-- Animated Stat Bars -->
-              <div class="stat-bars" aria-label="Character Attributes">
-                <div class="stat-row">
-                  <div class="stat-label"><span>Power</span><strong id="stat-val-power">92</strong></div>
-                  <div class="stat-track"><div class="stat-fill" id="stat-bar-power" style="width: 92%"></div></div>
-                </div>
-                <div class="stat-row">
-                  <div class="stat-label"><span>Agility</span><strong id="stat-val-agility">96</strong></div>
-                  <div class="stat-track"><div class="stat-fill" id="stat-bar-agility" style="width: 96%"></div></div>
-                </div>
-                <div class="stat-row">
-                  <div class="stat-label"><span>Tech</span><strong id="stat-val-tech">74</strong></div>
-                  <div class="stat-track"><div class="stat-fill" id="stat-bar-tech" style="width: 74%"></div></div>
-                </div>
-                <div class="stat-row">
-                  <div class="stat-label"><span>Defense</span><strong id="stat-val-defense">58</strong></div>
-                  <div class="stat-track"><div class="stat-fill" id="stat-bar-defense" style="width: 58%"></div></div>
-                </div>
-              </div>
-
-              <!-- Interactive Ability Previews -->
-              <div class="abilities-block">
-                <span class="abilities-label">SIGNATURE ABILITIES (CLICK TO INSPECT)</span>
-                <div class="ability-tabs" id="ability-tabs" role="tablist" aria-label="Class Abilities">
-                  <button type="button" class="ability-pill active" role="tab" aria-selected="true" data-ability="0">
-                    <kbd>Q</kbd>
-                    <span>Phase Dash</span>
-                  </button>
-                  <button type="button" class="ability-pill" role="tab" aria-selected="false" data-ability="1">
-                    <kbd>E</kbd>
-                    <span>Rift Cross</span>
-                  </button>
-                  <button type="button" class="ability-pill" role="tab" aria-selected="false" data-ability="2">
-                    <kbd>R</kbd>
-                    <span>Eclipse Severance</span>
-                  </button>
-                </div>
-                <div class="ability-preview-card" id="ability-preview">
-                  <div class="ability-preview-top">
-                    <strong id="ability-title">Phase Dash</strong>
-                    <span class="ability-cost" id="ability-meta">CD: 6s // 20 Aether</span>
-                  </div>
-                  <p id="ability-desc">
-                    Blink 14 meters through solid terrain, leaving an ionized wake that slows targets and primes your next strike for guaranteed critical damage.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Combat Mechanics & Features Grid -->
-    <section class="section combat-section" id="combat">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">03 // COMBAT &amp; SYSTEMS</span>
-          <h2>Precision Meets Calamity</h2>
-          <p>
-            Every encounter rewards razor-sharp timing, elemental Aether combinations, and vertical mobility across destructible arenas.
-          </p>
-        </div>
-
-        <div class="features-grid">
-          <article class="feature-card glass-card reveal">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
-                <polygon points="16,3 29,16 16,29 3,16" />
-                <circle cx="16" cy="16" r="4" />
-              </svg>
-            </div>
-            <h3>Kinetic Parry &amp; Riposte</h3>
-            <p>Deflect incoming plasma volleys and titan cleaves within a 180ms window to shatter posture bars and trigger instant finishers.</p>
-          </article>
-
-          <article class="feature-card glass-card reveal">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M18 3L7 18h8l-1 11 11-15h-8z" />
-              </svg>
-            </div>
-            <h3>Aether Overdrive</h3>
-            <p>Chain elemental abilities across squadmates to ignite Resonance Bursts—amplifying weapon velocity and warping local gravity.</p>
-          </article>
-
-          <article class="feature-card glass-card reveal">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="11" cy="12" r="4" />
-                <circle cx="22" cy="12" r="4" />
-                <path d="M4 26c0-4 3-7 7-7s7 3 7 7M16 26c0-3.5 2.5-6 6-6s6 2.5 6 6" />
-              </svg>
-            </div>
-            <h3>Seamless 3-Player Raids</h3>
-            <p>Drop into dynamic orbital boss vaults solo or in 3-Vanguard fireteams with cross-platform matchmaking and adaptive scaling.</p>
-          </article>
-
-          <article class="feature-card glass-card reveal">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="6" y="6" width="20" height="20" rx="3" />
-                <path d="M12 12h8v8h-8z" />
-              </svg>
-            </div>
-            <h3>Modular Exo-Forging</h3>
-            <p>Socket salvaged Starcore shards into weapons and thrusters to rewrite projectile physics, dodge frames, and cooldown loops.</p>
-          </article>
-
-          <article class="feature-card glass-card reveal">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M4 20c4-6 8-6 12 0s8 6 12 0M6 12c3-4 7-4 10 0s7 4 10 0" />
-              </svg>
-            </div>
-            <h3>Living Ion Storms</h3>
-            <p>Dynamic planetary anomalies reshape sightlines, supercharge electric blades, and reveal hidden subterranean Starcore caches.</p>
-          </article>
-
-          <article class="feature-card glass-card reveal">
-            <div class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M16 3v26M5 12l11-9 11 9M7 22l9 7 9-7" />
-              </svg>
-            </div>
-            <h3>Zero-Load Drop Pods</h3>
-            <p>Launch straight from your orbital frigate onto any contested sector in under three seconds with uninterrupted transitions.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- System Requirements Section -->
-    <section class="section specs-section" id="specs">
-      <div class="container">
-        <div class="specs-wrapper glass-card reveal">
-          <div class="specs-head">
-            <div>
-              <span class="section-tag">04 // HARDWARE TELEMETRY</span>
-              <h2>PC System Requirements</h2>
-            </div>
-
-            <div class="specs-tabs" role="tablist" aria-label="System Requirement Tiers">
-              <button type="button" class="spec-tab active" role="tab" aria-selected="true" data-spec="minimum">Minimum</button>
-              <button type="button" class="spec-tab" role="tab" aria-selected="false" data-spec="recommended">Recommended</button>
-            </div>
-          </div>
-
-          <div class="specs-grid" id="specs-grid">
-            <div class="spec-item">
-              <span>OPERATING SYSTEM</span>
-              <strong id="spec-os">Windows 10 64-bit (v21H2+)</strong>
-            </div>
-            <div class="spec-item">
-              <span>PROCESSOR (CPU)</span>
-              <strong id="spec-cpu">Intel Core i5-10600K / AMD Ryzen 5 3600</strong>
-            </div>
-            <div class="spec-item">
-              <span>GRAPHICS (GPU)</span>
-              <strong id="spec-gpu">NVIDIA RTX 2060 / Radeon RX 5700 XT (6GB)</strong>
-            </div>
-            <div class="spec-item">
-              <span>MEMORY (RAM)</span>
-              <strong id="spec-ram">16 GB Dual-Channel DDR4</strong>
-            </div>
-            <div class="spec-item">
-              <span>STORAGE</span>
-              <strong id="spec-storage">75 GB SSD Required</strong>
-            </div>
-            <div class="spec-item">
-              <span>TARGET PERFORMANCE</span>
-              <strong id="spec-target">1080p @ 60 FPS (Medium Preset)</strong>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Pre-Registration / Beta Signup -->
-    <section class="section preregister-section" id="preregister">
-      <div class="container">
-        <div class="prereg-card glass-card reveal">
-          <div class="prereg-copy">
-            <span class="section-tag">05 // CLOSED BETA ENLISTMENT</span>
-            <h2>Claim Your Vanguard Pass</h2>
-            <p>
-              Pre-register now to secure Closed Beta access and unlock the exclusive <strong>Starlight Eclipse</strong> weapon skin at launch.
-            </p>
-            <ul class="founder-perks">
-              <li>Priority Closed Beta Wave 01 Invite</li>
-              <li>Founder's "Echoes of Orion" Emblem</li>
-              <li>Cross-Progression Ready at Launch</li>
-            </ul>
-          </div>
-
-          <form class="prereg-form" id="prereg-form" novalidate>
-            <div class="form-group">
-              <span class="form-label">Select Target Platform</span>
-              <div class="platform-selector" role="radiogroup" aria-label="Select Platform">
-                <button type="button" class="platform-btn active" role="radio" aria-checked="true" data-platform="PC">PC</button>
-                <button type="button" class="platform-btn" role="radio" aria-checked="false" data-platform="PS5">PS5</button>
-                <button type="button" class="platform-btn" role="radio" aria-checked="false" data-platform="Xbox Series X|S">Xbox</button>
-              </div>
-              <input type="hidden" id="selected-platform" name="platform" value="PC" />
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="callsign-input">Vanguard Callsign</label>
-              <input type="text" id="callsign-input" name="callsign" placeholder="e.g. ORION_VALEN" autocomplete="username" maxlength="24" required />
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="email-input">Comms Email Address</label>
-              <input type="email" id="email-input" name="email" placeholder="pilot@orionfleet.io" autocomplete="email" required />
-            </div>
-
-            <label class="checkbox-row">
-              <input type="checkbox" id="comms-optin" checked />
-              <span>Send me Beta deployment dates and patch telemetry.</span>
-            </label>
-
-            <p class="form-error" id="form-error" role="alert" aria-live="polite"></p>
-
-            <button type="submit" class="btn btn-primary btn-lg btn-full">
-              Confirm Pre-Registration
-            </button>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <strong>AETHERFALL: ECHOES OF ORION</strong>
-        <p>&copy; 2026 Aetherforge Studios. Original interactive concept showcase.</p>
-      </div>
-      <div class="footer-links">
-        <a href="#world">World</a>
-        <a href="#classes">Vanguards</a>
-        <a href="#combat">Combat</a>
-        <a href="#specs">Specs</a>
-        <a href="#preregister">Beta</a>
-      </div>
-      <div class="rating-badge" aria-label="Rated Teen for Sci-Fi Violence">
-        <strong>T</strong>
-        <span>TEEN<br />SCI-FI ACTION</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Interactive Reveal Trailer Modal -->
-  <div class="modal-backdrop" id="trailer-modal" role="dialog" aria-modal="true" aria-labelledby="trailer-modal-title" hidden>
-    <div class="modal-panel trailer-modal-panel">
+  <!-- Enka / Tracker Character & Match Inspector Modal -->
+  <div class="modal-backdrop" id="inspector-modal" hidden>
+    <div class="modal-panel inspector-panel" role="dialog" aria-modal="true" aria-labelledby="inspector-title">
       <div class="modal-header">
         <div>
-          <span class="section-tag">REVEAL TEASER // STORYBOARD PREVIEW</span>
-          <h3 id="trailer-modal-title">Aetherfall: Awakening of the Spire</h3>
+          <span class="modal-eyebrow" id="inspector-eyebrow">ENKA / TRACKER INSPECTOR</span>
+          <h2 id="inspector-title">Character &amp; Account Details</h2>
         </div>
-        <button type="button" class="modal-close" id="close-trailer-btn" aria-label="Close trailer modal">&times;</button>
+        <button class="modal-close-btn" id="close-inspector-btn" aria-label="Close Inspector">&times;</button>
       </div>
-
-      <div class="trailer-stage">
-        <canvas id="trailer-canvas" width="840" height="420" aria-label="Animated trailer storyboard preview"></canvas>
-        <div class="trailer-hud">
-          <span class="trailer-chapter-badge" id="trailer-chapter-badge">SCENE 01 // THE SUNDERING</span>
-          <p class="trailer-caption" id="trailer-caption">
-            Orbit fractures above Orion Prime as the Central Monolith ignites for the first time in three centuries.
-          </p>
-        </div>
-      </div>
-
-      <div class="trailer-controls">
-        <button type="button" class="btn btn-glass btn-sm" id="trailer-play-toggle">Pause Preview</button>
-        <div class="trailer-chapters" role="tablist" aria-label="Trailer Scenes">
-          <button type="button" class="chapter-btn active" data-scene="0">01 Sundering</button>
-          <button type="button" class="chapter-btn" data-scene="1">02 Monolith</button>
-          <button type="button" class="chapter-btn" data-scene="2">03 Combat</button>
-          <button type="button" class="chapter-btn" data-scene="3">04 Orion</button>
-        </div>
+      <div class="modal-body" id="inspector-body">
+        <!-- Populated dynamically -->
       </div>
     </div>
   </div>
 
-  <!-- Pre-Registration Confirmation Modal -->
-  <div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" hidden>
-    <div class="modal-panel confirm-modal-panel">
-      <button type="button" class="modal-close" id="close-confirm-btn" aria-label="Close confirmation modal">&times;</button>
-      <div class="confirm-icon" aria-hidden="true">
-        <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="#38f9ff" stroke-width="2.5">
-          <circle cx="24" cy="24" r="20" />
-          <path d="M15 24l6 6 12-13" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
+  <!-- Profile / UID Setup Modal -->
+  <div class="modal-backdrop" id="profile-modal" hidden>
+    <div class="modal-panel profile-panel" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">PLAYER PROFILE &amp; GAME UIDS</span>
+          <h2 id="profile-modal-title">Link Your Game Accounts</h2>
+        </div>
+        <button class="modal-close-btn" id="close-profile-btn" aria-label="Close Profile Modal">&times;</button>
       </div>
-      <span class="section-tag">TRANSMISSION VERIFIED</span>
-      <h3 id="confirm-modal-title">Vanguard Enlistment Confirmed</h3>
-      <p class="confirm-subtitle">
-        Your Closed Beta pass has been registered. Keep your orbital pass code ready for deployment day.
-      </p>
-
-      <div class="beta-pass-card">
-        <div class="pass-row">
-          <span>CALLSIGN</span>
-          <strong id="pass-callsign">ORION_PILOT</strong>
+      <form class="modal-body profile-form" id="profile-form">
+        <div class="form-grid">
+          <label class="form-field">
+            <span>Display Name</span>
+            <input type="text" id="input-player-name" maxlength="24" required>
+          </label>
+          <label class="form-field">
+            <span>Valorant Riot ID</span>
+            <input type="text" id="input-val-id" placeholder="Abhi#IND" required>
+          </label>
+          <label class="form-field">
+            <span>Genshin Impact UID (Enka)</span>
+            <input type="text" id="input-genshin-uid" placeholder="804192650" required>
+          </label>
+          <label class="form-field">
+            <span>Wuthering Waves UID</span>
+            <input type="text" id="input-wuwa-uid" placeholder="901482311" required>
+          </label>
+          <label class="form-field">
+            <span>NTE (Neverness to Everness) UID</span>
+            <input type="text" id="input-nte-uid" placeholder="770194520" required>
+          </label>
+          <label class="form-field">
+            <span>Preset Switcher</span>
+            <select id="preset-profile-select">
+              <option value="abhishek">Abhishek (Main · Ascendant / AR 60)</option>
+              <option value="nikitin">Nikitin (Demo · Radiant / C6 Whale)</option>
+              <option value="custom">Keep My Custom Inputs</option>
+            </select>
+          </label>
         </div>
-        <div class="pass-row">
-          <span>PLATFORM</span>
-          <strong id="pass-platform">PC</strong>
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" id="reset-profile-btn">Reset Defaults</button>
+          <button type="submit" class="btn-primary">Save &amp; Sync Hub</button>
         </div>
-        <div class="pass-row">
-          <span>COMMS EMAIL</span>
-          <strong id="pass-email">pilot@orionfleet.io</strong>
-        </div>
-        <div class="pass-row">
-          <span>PASS SERIAL</span>
-          <strong id="pass-serial" class="pass-serial">AF-ORION-8492</strong>
-        </div>
-      </div>
-
-      <button type="button" class="btn btn-primary btn-full" id="confirm-done-btn">Return to Briefing</button>
+      </form>
     </div>
   </div>
 
-  <!-- GSAP 3 + ScrollTrigger via CDN -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="app.js" defer></script>
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
