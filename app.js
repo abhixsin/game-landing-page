@@ -72,20 +72,6 @@
   };
 
   const BASE_GAMES = {
-    valorant: {
-      id: "valorant",
-      name: "Valorant",
-      short: "VAL",
-      theme: "valorant",
-      accent: "#ff6961",
-      defaultPlatforms: ["PC", "FPS"],
-      fallbackHeroName: "Gekko",
-      roster: [
-        { id: "gekko", name: "Gekko", role: "Initiator", desc: "Leads a tight-knit crew of calamitous creatures to scatter enemies." },
-        { id: "jett", name: "Jett", role: "Duelist", desc: "Agile and evasive fighting style lets her take risks no one else can." },
-        { id: "clove", name: "Clove", role: "Controller", desc: "Scottish troublemaker making mischief in both combat and the afterlife." },
-      ],
-    },
     genshin: {
       id: "genshin",
       name: "Genshin Impact",
@@ -100,6 +86,20 @@
         { id: "10000089", name: "Furina", role: "Hydro · Sword", iconKey: "UI_AvatarIcon_Furina", desc: "Superstar of the Opera Epiclese." },
       ],
     },
+    valorant: {
+      id: "valorant",
+      name: "Valorant",
+      short: "VAL",
+      theme: "valorant",
+      accent: "#ff6961",
+      defaultPlatforms: ["PC", "FPS"],
+      fallbackHeroName: "Gekko",
+      roster: [
+        { id: "gekko", name: "Gekko", role: "Initiator", desc: "Leads a tight-knit crew of calamitous creatures to scatter enemies." },
+        { id: "jett", name: "Jett", role: "Duelist", desc: "Agile and evasive fighting style lets her take risks no one else can." },
+        { id: "clove", name: "Clove", role: "Controller", desc: "Scottish troublemaker making mischief in both combat and the afterlife." },
+      ],
+    },
     wuwa: {
       id: "wuwa",
       name: "Wuthering Waves",
@@ -109,9 +109,10 @@
       defaultPlatforms: ["SOL3", "ARPG"],
       fallbackHeroName: "Jinhsi",
       roster: [
-        { id: "jinhsi", name: "Jinhsi", role: "Spectro · Broadblade", colorA: "#f6d37b", colorB: "#7d4520", desc: "Magistrate of Jinzhou, Resonator of the Sentinel Jué." },
-        { id: "camellya", name: "Camellya", role: "Havoc · Sword", colorA: "#ff6685", colorB: "#54183a", desc: "Bloom Bearer of the Black Shores." },
-        { id: "changli", name: "Changli", role: "Fusion · Sword", colorA: "#ff8c42", colorB: "#7a1d19", desc: "Counselor to the Jinzhou Magistrate." },
+        { id: "jinhsi", name: "Jinhsi", role: "Spectro · Broadblade", colorA: "#f6d37b", colorB: "#7d4520", hair: "#f7f3eb", eye: "#ffd972", motif: "dragon", desc: "Magistrate of Jinzhou, Resonator of the Sentinel Jué." },
+        { id: "camellya", name: "Camellya", role: "Havoc · Sword", colorA: "#ff6685", colorB: "#54183a", hair: "#f5e9ee", eye: "#ff5c8a", motif: "bloom", desc: "Bloom Bearer of the Black Shores chasing formidable foes." },
+        { id: "changli", name: "Changli", role: "Fusion · Sword", colorA: "#ff8c42", colorB: "#7a1d19", hair: "#ffd0b5", eye: "#ff8533", motif: "phoenix", desc: "Counselor to the Jinzhou Magistrate, master of strategic flame." },
+        { id: "shorekeeper", name: "Shorekeeper", role: "Spectro · Rectifier", colorA: "#7ad7ff", colorB: "#1c386e", hair: "#e8f6ff", eye: "#7ee8ff", motif: "star", desc: "Guardian of the Black Shores Stellar Matrix." },
       ],
     },
     nte: {
@@ -123,15 +124,16 @@
       defaultPlatforms: ["URBAN", "RPG"],
       fallbackHeroName: "Mint",
       roster: [
-        { id: "mint", name: "Mint", role: "Gale · Esper", colorA: "#58e8c8", colorB: "#184f5c", desc: "Eibon Antique Shop investigator in Hethereau." },
-        { id: "skia", name: "Skia", role: "Volt · Esper", colorA: "#d870ff", colorB: "#531973", desc: "High-speed anomaly hunter." },
-        { id: "nanally", name: "Nanally", role: "Pyro · Esper", colorA: "#ff6363", colorB: "#7a1a26", desc: "Close-quarters Esper striker." },
+        { id: "mint", name: "Mint", role: "Gale · Esper", colorA: "#58e8c8", colorB: "#184f5c", hair: "#66f2d5", eye: "#a8fff0", motif: "cyclone", desc: "Eibon Antique Shop investigator in Hethereau." },
+        { id: "skia", name: "Skia", role: "Volt · Esper", colorA: "#d870ff", colorB: "#531973", hair: "#1f182e", eye: "#e48aff", motif: "bolt", desc: "High-speed anomaly hunter wielding electrified urban blades." },
+        { id: "nanally", name: "Nanally", role: "Pyro · Esper", colorA: "#ff6363", colorB: "#7a1a26", hair: "#ff8599", eye: "#ff5c6c", motif: "ember", desc: "Close-quarters Esper striker specializing in burst containment." },
+        { id: "lacrimosa", name: "Lacrimosa", role: "Frost · Esper", colorA: "#80bfff", colorB: "#22255c", hair: "#d9ecff", eye: "#85d6ff", motif: "prism", desc: "Enigmatic midnight Esper navigating Hethereau anomalies." },
       ],
     },
   };
 
   const state = {
-    activeGameId: "valorant",
+    activeGameId: "genshin",
     searchQuery: "",
     showcaseOffset: 0,
     user: loadUserData(),
@@ -309,31 +311,27 @@
     return `https://gi.yatta.moe/assets/UI/namecard/${pic}.png`;
   }
 
-  /* ==================== Classic Genshin 1.0 miHoYo Celestia Sky Loop ==================== */
+  /* ==================== Per-Game Ambient Animated Background Loops ==================== */
   let skyRafId = null;
   let skyTime = 0;
 
   function startOrStopGenshinSky() {
     const isGenshin = state.activeGameId === "genshin";
     els.appStage.classList.toggle("is-genshin-sky", isGenshin);
-    if (!isGenshin) {
-      if (skyRafId) cancelAnimationFrame(skyRafId);
-      skyRafId = null;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      drawAmbientSceneFrame(0);
       return;
     }
-    if (skyRafId || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      drawGenshinSkyFrame(0);
-      return;
-    }
+    if (skyRafId) return;
     const tick = () => {
       skyTime += 0.008;
-      drawGenshinSkyFrame(skyTime);
+      drawAmbientSceneFrame(skyTime);
       skyRafId = requestAnimationFrame(tick);
     };
     skyRafId = requestAnimationFrame(tick);
   }
 
-  function drawGenshinSkyFrame(t) {
+  function drawAmbientSceneFrame(t) {
     const canvas = els.skyCanvas;
     if (!canvas) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -346,7 +344,129 @@
     const ctx = canvas.getContext("2d");
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    // Classic Teyvat Dawn-Azure Gradient
+    if (state.activeGameId === "valorant") {
+      const bg = ctx.createLinearGradient(0, 0, w, h);
+      bg.addColorStop(0, "#331015");
+      bg.addColorStop(0.55, "#4c171e");
+      bg.addColorStop(1, "#20080b");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = "rgba(255, 110, 102, 0.09)";
+      ctx.lineWidth = 1;
+      const step = 64;
+      const offset = (t * 26) % step;
+      for (let x = -step; x < w + step; x += step) {
+        ctx.beginPath();
+        ctx.moveTo(x + offset, 0);
+        ctx.lineTo(x + offset, h);
+        ctx.stroke();
+      }
+      for (let y = 0; y < h; y += step) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+      }
+
+      // Tactical Sweeping V-Beams & Radianite Embers
+      ctx.save();
+      ctx.translate(w * 0.8, h * 0.25);
+      ctx.rotate(t * 0.12);
+      ctx.strokeStyle = "rgba(255, 120, 110, 0.18)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(-140, -140, 280, 280);
+      ctx.restore();
+
+      for (let i = 0; i < 24; i++) {
+        const px = (i * 157 + Math.sin(t + i) * 20) % w;
+        const py = h - ((t * 42 + i * 81) % h);
+        ctx.fillStyle = i % 2 === 0 ? "rgba(255, 105, 97, 0.45)" : "rgba(255, 224, 180, 0.32)";
+        ctx.beginPath();
+        ctx.arc(px, py, 2 + (i % 3), 0, Math.PI * 2);
+        ctx.fill();
+      }
+      return;
+    }
+
+    if (state.activeGameId === "wuwa") {
+      const bg = ctx.createLinearGradient(0, 0, 0, h);
+      bg.addColorStop(0, "#1c1722");
+      bg.addColorStop(0.5, "#3b2820");
+      bg.addColorStop(1, "#6b472b");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Solaris-3 Tacet Acoustic Wave Rings
+      for (let r = 0; r < 5; r++) {
+        const radius = 90 + ((t * 48 + r * 95) % 460);
+        const alpha = Math.max(0, 0.28 - radius / 1700);
+        ctx.strokeStyle = `rgba(246, 211, 123, ${alpha.toFixed(2)})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(w * 0.78, h * 0.34, radius, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Drifting Golden Waves & Petals
+      ctx.strokeStyle = "rgba(255, 215, 130, 0.16)";
+      ctx.lineWidth = 2;
+      for (let band = 0; band < 3; band++) {
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 24) {
+          const y = h * (0.68 + band * 0.08) + Math.sin(x * 0.008 + t * (1.2 + band * 0.4)) * 18;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+
+      for (let i = 0; i < 22; i++) {
+        const px = (i * 149 + t * 28) % w;
+        const py = h * 0.2 + ((i * 67 + Math.sin(t + i) * 40) % (h * 0.7));
+        ctx.fillStyle = "rgba(246, 211, 123, 0.45)";
+        ctx.beginPath();
+        ctx.arc(px, py, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      return;
+    }
+
+    if (state.activeGameId === "nte") {
+      const bg = ctx.createLinearGradient(0, 0, 0, h);
+      bg.addColorStop(0, "#120922");
+      bg.addColorStop(0.55, "#261242");
+      bg.addColorStop(1, "#3b1745");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Hethereau Midnight Skyline Silhouettes
+      ctx.fillStyle = "rgba(10, 5, 22, 0.65)";
+      const bCount = 16;
+      const bw = w / bCount;
+      for (let i = 0; i < bCount; i++) {
+        const bh = 90 + ((i * 53) % 150);
+        ctx.fillRect(i * bw, h - bh, bw - 3, bh);
+        ctx.fillStyle = i % 2 === 0 ? "rgba(88, 232, 200, 0.22)" : "rgba(255, 110, 185, 0.22)";
+        ctx.fillRect(i * bw + 8, h - bh + 12, bw * 0.35, 4);
+        ctx.fillStyle = "rgba(10, 5, 22, 0.65)";
+      }
+
+      // Neon Anomaly Streaks
+      for (let i = 0; i < 28; i++) {
+        const px = (i * 139 + t * 20) % w;
+        const py = (t * 72 + i * 64) % h;
+        ctx.strokeStyle = i % 2 === 0 ? "rgba(88, 232, 200, 0.36)" : "rgba(255, 110, 185, 0.36)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo(px, py + 16);
+        ctx.stroke();
+      }
+      return;
+    }
+
+    // Classic Teyvat Dawn-Azure Gradient (Genshin Impact)
     const sky = ctx.createLinearGradient(0, 0, 0, h);
     sky.addColorStop(0, "#12264f");
     sky.addColorStop(0.42, "#2f62a3");
@@ -699,6 +819,62 @@
     renderAll();
   }
 
+  function makeVectorPortraitDataUri(r) {
+    const cA = r.colorA || "#f6d37b";
+    const cB = r.colorB || "#331a2e";
+    const hair = r.hair || "#f7f3eb";
+    const eye = r.eye || cA;
+    const motif = r.motif || "star";
+    let motifSvg = `<circle cx="240" cy="140" r="88" stroke="${cA}" stroke-width="2.5" stroke-dasharray="10 8" opacity="0.55"/>`;
+    if (motif === "dragon") {
+      motifSvg = `<circle cx="235" cy="138" r="96" stroke="${cA}" stroke-width="3" opacity="0.4"/><path d="M90 250C125 110 260 64 345 108c-46 58-52 126-34 210L90 250Z" fill="${cA}" opacity="0.18"/>`;
+    } else if (motif === "bloom") {
+      motifSvg = `<circle cx="220" cy="145" r="85" fill="${cA}" opacity="0.18"/><path d="M120 120c45-55 135-55 180 0-45 55-135 55-180 0Z" stroke="${cA}" stroke-width="2.5" opacity="0.55"/>`;
+    } else if (motif === "phoenix") {
+      motifSvg = `<path d="M60 290C110 150 220 80 350 95c-55 72-80 140-65 235L60 290Z" fill="${cA}" opacity="0.22"/><circle cx="220" cy="130" r="72" stroke="${cA}" stroke-width="2" opacity="0.45"/>`;
+    } else if (motif === "cyclone" || motif === "bolt") {
+      motifSvg = `<rect x="130" y="55" width="175" height="175" rx="34" transform="rotate(14 218 142)" stroke="${cA}" stroke-width="3" opacity="0.42"/><path d="M100 280L250 90l-18 92 86-18-136 168 22-82-104 30Z" fill="${cA}" opacity="0.16"/>`;
+    }
+
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 460" fill="none">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${cA}" stop-opacity="0.35"/><stop offset="100%" stop-color="${cB}" stop-opacity="0.95"/></linearGradient>
+        <linearGradient id="cloak" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${cB}"/><stop offset="100%" stop-color="#0d0914"/></linearGradient>
+      </defs>
+      <rect width="420" height="460" fill="url(#bg)"/>
+      ${motifSvg}
+      <path d="M108 460l28-174c12-40 44-62 84-62s72 22 84 62l28 174H108Z" fill="url(#cloak)"/>
+      <path d="M168 232h104l-16 228h-72l-16-228Z" fill="${cA}" opacity="0.88"/>
+      <path d="M148 168c0-54 34-88 72-88s72 34 72 88l18 92c-26-26-54-36-90-36s-64 10-90 36l18-92Z" fill="${hair}"/>
+      <ellipse cx="220" cy="156" rx="44" ry="50" fill="#fae2d4"/>
+      <path d="M164 148c8-48 40-72 76-66 32 5 52 32 48 76-18-22-42-34-68-30-22 10-38 20-56 20Z" fill="${hair}"/>
+      <ellipse cx="202" cy="158" rx="6.5" ry="8" fill="${eye}"/>
+      <ellipse cx="238" cy="158" rx="6.5" ry="8" fill="${eye}"/>
+      <circle cx="202" cy="156" r="2.5" fill="#fff"/>
+      <circle cx="238" cy="156" r="2.5" fill="#fff"/>
+      <path d="M210 184c6 5 14 5 20 0" stroke="#9e5a54" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="220" cy="292" r="20" fill="${cA}" stroke="#fff" stroke-width="3"/>
+    </svg>`;
+    return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+  }
+
+  function makeVectorIconDataUri(r) {
+    const cA = r.colorA || "#f6d37b";
+    const cB = r.colorB || "#331a2e";
+    const hair = r.hair || "#f7f3eb";
+    const eye = r.eye || cA;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+      <rect width="120" height="120" rx="28" fill="${cB}"/>
+      <circle cx="90" cy="26" r="36" fill="${cA}" opacity="0.32"/>
+      <path d="M24 120c6-28 22-42 36-42s30 14 36 42H24Z" fill="${cA}" opacity="0.88"/>
+      <circle cx="60" cy="52" r="24" fill="#fae2d4"/>
+      <path d="M32 52c4-22 16-34 30-32 16 2 26 16 24 36-10-12-20-16-30-14-10 4-16 8-24 10Z" fill="${hair}"/>
+      <circle cx="51" cy="53" r="3.5" fill="${eye}"/>
+      <circle cx="69" cy="53" r="3.5" fill="${eye}"/>
+    </svg>`;
+    return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+  }
+
   function getActiveRoster(gameId) {
     if (gameId === "valorant" && state.assets.valorantAgents.length > 0) {
       return state.assets.valorantAgents.map((a) => ({
@@ -756,8 +932,8 @@
 
     return BASE_GAMES[gameId].roster.map((r) => ({
       ...r,
-      portrait: r.iconKey ? getGenshinSplashUrl(r.iconKey) : "",
-      icon: r.iconKey ? getGenshinIconUrl(r.iconKey) : "",
+      portrait: r.iconKey ? getGenshinSplashUrl(r.iconKey) : makeVectorPortraitDataUri(r),
+      icon: r.iconKey ? getGenshinIconUrl(r.iconKey) : makeVectorIconDataUri(r),
       badge: r.role.split("·")[0].trim().slice(0, 6),
     }));
   }
@@ -1081,7 +1257,7 @@
     els.totalHoursValue.textContent = `${totalHours.toLocaleString()}h`;
     els.blobSubLabel.textContent = linkedCount > 0 ? `${linkedCount} Linked` : "No accounts linked";
 
-    const topThree = ["valorant", "genshin", "wuwa"];
+    const topThree = ["genshin", "valorant", "wuwa"];
     els.miniGameHours.innerHTML = topThree
       .map((id) => {
         const g = BASE_GAMES[id];
@@ -1384,7 +1560,7 @@
 
   function bindEvents() {
     window.addEventListener("resize", () => {
-      if (state.activeGameId === "genshin") drawGenshinSkyFrame(skyTime);
+      drawAmbientSceneFrame(skyTime);
     });
 
     document.addEventListener("click", (e) => {
@@ -1463,7 +1639,7 @@
     els.seeMoreActivityBtn.addEventListener("click", openProfileModal);
     els.statsBreakdownBtn.addEventListener("click", openProfileModal);
     document.getElementById("open-full-stats-btn").addEventListener("click", () => openInspector(null));
-    document.getElementById("brand-reset").addEventListener("click", () => switchGame("valorant"));
+    document.getElementById("brand-reset").addEventListener("click", () => switchGame("genshin"));
     document.getElementById("open-uid-modal-btn").addEventListener("click", openProfileModal);
     document.getElementById("edit-profile-trigger").addEventListener("click", openProfileModal);
     document.getElementById("sync-profile-btn").addEventListener("click", openProfileModal);
