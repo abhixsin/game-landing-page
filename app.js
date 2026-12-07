@@ -8,6 +8,8 @@
   const YATTA_WEAPON_API = "https://gi.yatta.moe/api/v2/en/weapon";
   const YATTA_RELIC_API = "https://gi.yatta.moe/api/v2/en/reliquary";
   const YATTA_NAMECARD_API = "https://gi.yatta.moe/api/v2/en/namecard";
+  const WUWA_PORTRAITS_API = "https://wutheringwaves.fandom.com/api.php?action=query&titles=Jinhsi|Camellya|Changli|Shorekeeper&prop=pageimages&pithumbsize=800&format=json&origin=*";
+  const NTE_PORTRAITS_API = "https://neverness-to-everness.fandom.com/api.php?action=query&titles=Mint|Skia|Nanally|Lacrimosa&prop=pageimages&pithumbsize=800&format=json&origin=*";
 
   const PROP_LABELS = {
     FIGHT_PROP_HP: "HP",
@@ -145,6 +147,8 @@
       weaponsMap: {},
       relicMap: {},
       namecardMap: {},
+      wuwaPortraits: {},
+      ntePortraits: {},
     },
   };
 
@@ -930,12 +934,25 @@
       }
     }
 
-    return BASE_GAMES[gameId].roster.map((r) => ({
-      ...r,
-      portrait: r.iconKey ? getGenshinSplashUrl(r.iconKey) : makeVectorPortraitDataUri(r),
-      icon: r.iconKey ? getGenshinIconUrl(r.iconKey) : makeVectorIconDataUri(r),
-      badge: r.role.split("·")[0].trim().slice(0, 6),
-    }));
+    const portraitMap =
+      gameId === "wuwa"
+        ? state.assets.wuwaPortraits
+        : gameId === "nte"
+        ? state.assets.ntePortraits
+        : {};
+
+    return BASE_GAMES[gameId].roster.map((r) => {
+      const apiPortrait = portraitMap[r.name] || "";
+      const fallbackPort = r.iconKey ? getGenshinSplashUrl(r.iconKey) : makeVectorPortraitDataUri(r);
+      const fallbackIcon = r.iconKey ? getGenshinIconUrl(r.iconKey) : makeVectorIconDataUri(r);
+      return {
+        ...r,
+        portrait: apiPortrait || fallbackPort,
+        icon: apiPortrait || fallbackIcon,
+        fallbackPortrait: fallbackPort,
+        badge: r.role.split("·")[0].trim().slice(0, 6),
+      };
+    });
   }
 
   function svgFallbackArtwork(gameId, name) {
@@ -1047,17 +1064,19 @@
       .slice(0, 3)
       .map((c) =>
         c.icon
-          ? `<span class="cluster-dot" title="${c.name}"><img src="${c.icon}" alt="${c.name}"></span>`
+          ? `<span class="cluster-dot" title="${c.name}"><img referrerpolicy="no-referrer" src="${c.icon}" alt="${c.name}"></span>`
           : `<span class="cluster-dot" style="background:${game.accent};color:#1c080b;font-size:0.62rem;font-weight:800;" title="${c.name}">${c.name.slice(0, 2).toUpperCase()}</span>`
       )
       .join("");
 
     const heroChar = roster.find((c) => c.name.toLowerCase().includes(game.fallbackHeroName.toLowerCase())) || roster[0];
     if (heroChar && heroChar.portrait) {
-      els.heroArtwork.innerHTML = `<img class="hero-portrait-img" src="${heroChar.portrait}" alt="${heroChar.name}">`;
+      els.heroArtwork.innerHTML = `<img referrerpolicy="no-referrer" class="hero-portrait-img" src="${heroChar.portrait}" alt="${heroChar.name}">`;
       const img = els.heroArtwork.querySelector("img");
       img.addEventListener("error", () => {
-        if (heroChar.icon && img.src !== heroChar.icon) {
+        if (heroChar.fallbackPortrait && img.src !== heroChar.fallbackPortrait) {
+          img.src = heroChar.fallbackPortrait;
+        } else if (heroChar.icon && img.src !== heroChar.icon) {
           img.src = heroChar.icon;
         } else {
           els.heroArtwork.innerHTML = svgFallbackArtwork(game.id, heroChar.name);
@@ -1108,7 +1127,7 @@
           ? `linear-gradient(135deg, ${char.colorA}, ${char.colorB})`
           : `linear-gradient(135deg, ${game.accent}44, #20090d)`;
         const artMarkup = char.portrait
-          ? `<img src="${char.portrait}" alt="${char.name}" loading="lazy">`
+          ? `<img referrerpolicy="no-referrer" src="${char.portrait}" alt="${char.name}" loading="lazy">`
           : `<div style="width:100%;height:100%;background:${bgGrad};opacity:0.6;"></div>`;
         return `
           <button class="showcase-card ${idx === 0 ? "is-featured-tilt" : ""}" data-inspect-char="${char.id}" title="Inspect ${char.name}">
@@ -1135,7 +1154,9 @@
     els.showcaseStrip.querySelectorAll(".showcase-card-art img").forEach((img, idx) => {
       const char = rotated[idx];
       img.addEventListener("error", () => {
-        if (char && char.icon && img.src !== char.icon) {
+        if (char && char.fallbackPortrait && img.src !== char.fallbackPortrait) {
+          img.src = char.fallbackPortrait;
+        } else if (char && char.icon && img.src !== char.icon) {
           img.src = char.icon;
         } else {
           img.style.display = "none";
@@ -1234,7 +1255,7 @@
         return `
           <button class="game-switch-item ${g.id === state.activeGameId ? "is-active" : ""}" data-select-game="${g.id}" role="option" aria-selected="${g.id === state.activeGameId}">
             <div class="game-switch-thumb" style="background:${g.accent}22;border:1px solid ${g.accent}55;">
-              ${iconUrl ? `<img src="${iconUrl}" alt="${g.name}">` : `<strong style="color:${g.accent};font-size:0.75rem;">${g.short}</strong>`}
+              ${iconUrl ? `<img referrerpolicy="no-referrer" src="${iconUrl}" alt="${g.name}">` : `<strong style="color:${g.accent};font-size:0.75rem;">${g.short}</strong>`}
             </div>
             <div class="game-switch-text">
               <strong>${g.name}</strong>
@@ -1293,7 +1314,7 @@
     els.squadFriendsList.innerHTML = roster
       .map((c) =>
         c.icon
-          ? `<button class="squad-friend-btn" data-inspect-char="${c.id}" title="Inspect ${c.name}"><img src="${c.icon}" alt="${c.name}"></button>`
+          ? `<button class="squad-friend-btn" data-inspect-char="${c.id}" title="Inspect ${c.name}"><img referrerpolicy="no-referrer" src="${c.icon}" alt="${c.name}"></button>`
           : `<button class="squad-friend-btn" data-inspect-char="${c.id}" title="Inspect ${c.name}" style="background:${BASE_GAMES[state.activeGameId].accent}33;color:#fff;font-size:0.7rem;font-weight:700;">${c.name.slice(0, 2).toUpperCase()}</button>`
       )
       .join("");
@@ -1448,7 +1469,7 @@
       <div class="enka-grid">
         <div class="enka-hero-box">
           ${theme.watermark ? `<div class="char-stage-bg-mark" style="background-image:url('${theme.watermark}')"></div>` : ""}
-          ${char.portrait ? `<img class="inspector-portrait" src="${char.portrait}" alt="${char.name}">` : ""}
+          ${char.portrait ? `<img referrerpolicy="no-referrer" class="inspector-portrait" src="${char.portrait}" alt="${char.name}">` : ""}
           <div style="position:relative;z-index:1;">
             <h3 style="margin:0 0 6px;font-size:1.3rem;">${char.name}</h3>
             <p style="margin:0;font-size:0.84rem;color:var(--text-soft);line-height:1.5;">${char.desc || char.role}</p>
@@ -1461,9 +1482,13 @@
 
     els.inspectorModal.hidden = false;
     const inspImg = els.inspectorBody.querySelector(".inspector-portrait");
-    if (inspImg && char.icon) {
+    if (inspImg) {
       inspImg.addEventListener("error", () => {
-        if (inspImg.src !== char.icon) inspImg.src = char.icon;
+        if (char.fallbackPortrait && inspImg.src !== char.fallbackPortrait) {
+          inspImg.src = char.fallbackPortrait;
+        } else if (char.icon && inspImg.src !== char.icon) {
+          inspImg.src = char.icon;
+        }
       });
     }
     if (window.gsap) {
@@ -1516,12 +1541,14 @@
 
   async function loadExternalVisuals() {
     try {
-      const [valRes, giAvRes, giWpRes, giRelRes, giNcRes] = await Promise.allSettled([
+      const [valRes, giAvRes, giWpRes, giRelRes, giNcRes, wwRes, nteRes] = await Promise.allSettled([
         fetch(VALORANT_AGENTS_API).then((r) => (r.ok ? r.json() : null)),
         fetch(YATTA_AVATAR_API).then((r) => (r.ok ? r.json() : null)),
         fetch(YATTA_WEAPON_API).then((r) => (r.ok ? r.json() : null)),
         fetch(YATTA_RELIC_API).then((r) => (r.ok ? r.json() : null)),
         fetch(YATTA_NAMECARD_API).then((r) => (r.ok ? r.json() : null)),
+        fetch(WUWA_PORTRAITS_API).then((r) => (r.ok ? r.json() : null)),
+        fetch(NTE_PORTRAITS_API).then((r) => (r.ok ? r.json() : null)),
       ]);
 
       if (valRes.status === "fulfilled" && valRes.value && Array.isArray(valRes.value.data)) {
@@ -1551,6 +1578,20 @@
       if (giNcRes.status === "fulfilled" && giNcRes.value?.data?.items) {
         state.assets.namecardMap = giNcRes.value.data.items;
       }
+
+      const extractFandomPortraits = (res) => {
+        const map = {};
+        if (res.status === "fulfilled" && res.value?.query?.pages) {
+          Object.values(res.value.query.pages).forEach((pg) => {
+            if (pg.title && pg.thumbnail?.source) {
+              map[pg.title] = pg.thumbnail.source;
+            }
+          });
+        }
+        return map;
+      };
+      state.assets.wuwaPortraits = extractFandomPortraits(wwRes);
+      state.assets.ntePortraits = extractFandomPortraits(nteRes);
 
       renderAll();
     } catch {

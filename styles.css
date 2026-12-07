@@ -118,41 +118,43 @@ body[data-theme="genshin"] .dashboard-shell {
 }
 
 body[data-theme="wuwa"] .dashboard-shell,
-body[data-theme="wuwa"] .profile-panel {
-  --card-dark: #19161d;
-  --card-hover: #25202b;
-  --border-wine: rgba(240, 195, 118, 0.18);
-  --border-wine-strong: rgba(240, 195, 118, 0.36);
-  --coral: #e5a94c;
-  --coral-bright: #ffd07b;
-  --cream-pill: #f9e6b3;
-  --cream-text: #1c1610;
-  --text-soft: #e0d3be;
-  --text-muted: #9e907a;
+body[data-theme="wuwa"] .profile-panel,
+body[data-theme="wuwa"] .toast-item {
+  --card-dark: rgba(24, 18, 34, 0.9);
+  --card-hover: rgba(42, 30, 54, 0.96);
+  --border-wine: rgba(255, 206, 102, 0.24);
+  --border-wine-strong: rgba(88, 224, 255, 0.42);
+  --coral: #f5a623;
+  --coral-bright: #ffd35c;
+  --cream-pill: #ffe89e;
+  --cream-text: #1c140a;
+  --text-soft: #f0e3cf;
+  --text-muted: #b8a389;
 }
 
 body[data-theme="wuwa"] .dashboard-shell {
-  background: linear-gradient(155deg, #27201b 0%, #1c171b 55%, #141118 100%);
-  border-color: rgba(245, 205, 130, 0.2);
+  background: linear-gradient(155deg, rgba(44, 28, 38, 0.88) 0%, rgba(28, 19, 36, 0.92) 55%, rgba(16, 13, 28, 0.95) 100%);
+  border-color: rgba(255, 210, 115, 0.28);
 }
 
 body[data-theme="nte"] .dashboard-shell,
-body[data-theme="nte"] .profile-panel {
-  --card-dark: #191029;
-  --card-hover: #26183d;
-  --border-wine: rgba(226, 135, 255, 0.18);
-  --border-wine-strong: rgba(88, 232, 200, 0.36);
-  --coral: #de5397;
-  --coral-bright: #ff7ab8;
-  --cream-pill: #7cf5db;
-  --cream-text: #131b26;
-  --text-soft: #dfd0f5;
-  --text-muted: #9b84bf;
+body[data-theme="nte"] .profile-panel,
+body[data-theme="nte"] .toast-item {
+  --card-dark: rgba(22, 12, 44, 0.88);
+  --card-hover: rgba(38, 20, 74, 0.95);
+  --border-wine: rgba(255, 96, 184, 0.26);
+  --border-wine-strong: rgba(57, 255, 216, 0.48);
+  --coral: #ff3e9d;
+  --coral-bright: #ff7ac6;
+  --cream-pill: #57ffe1;
+  --cream-text: #0f1629;
+  --text-soft: #eeddff;
+  --text-muted: #b396df;
 }
 
 body[data-theme="nte"] .dashboard-shell {
-  background: linear-gradient(155deg, #26143b 0%, #1a0f2e 55%, #130b24 100%);
-  border-color: rgba(210, 150, 255, 0.22);
+  background: linear-gradient(155deg, rgba(46, 18, 76, 0.86) 0%, rgba(27, 13, 56, 0.9) 55%, rgba(15, 10, 38, 0.94) 100%);
+  border-color: rgba(120, 255, 228, 0.28);
 }
 
 /* ==================== Left Rail ==================== */
@@ -423,11 +425,11 @@ body[data-theme="nte"] .dashboard-shell {
 }
 
 .hero-card[data-theme="wuwa"] {
-  background: linear-gradient(126deg, #d79c4e 0%, #994b34 48%, #3c171e 100%);
+  background: linear-gradient(126deg, #f3a833 0%, #c95d2b 48%, #2c1630 100%);
 }
 
 .hero-card[data-theme="nte"] {
-  background: linear-gradient(126deg, #c64e7a 0%, #7d2a5c 50%, #2d1326 100%);
+  background: linear-gradient(126deg, #ff3e8a 0%, #8e2de2 52%, #141936 100%);
 }
 
 .hero-bg-glow {
@@ -633,7 +635,8 @@ body[data-theme="nte"] .dashboard-shell {
   max-height: 332px;
   object-fit: contain;
   object-position: bottom right;
-  filter: drop-shadow(0 18px 26px rgba(10, 8, 16, 0.56));
+  border-radius: 18px;
+  filter: saturate(1.12) drop-shadow(0 18px 26px rgba(10, 8, 16, 0.56));
 }
 
 .hero-artwork svg {
@@ -724,7 +727,8 @@ body[data-theme="nte"] .dashboard-shell {
   height: 100%;
   object-fit: cover;
   object-position: center 12%;
-  opacity: 0.86;
+  opacity: 0.96;
+  filter: saturate(1.12);
   transition: transform 0.35s ease;
 }
 
@@ -736,7 +740,7 @@ body[data-theme="nte"] .dashboard-shell {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(10, 12, 22, 0.05) 0%, rgba(12, 14, 24, 0.52) 55%, rgba(10, 10, 18, 0.94) 100%);
+  background: linear-gradient(180deg, rgba(10, 12, 22, 0.02) 0%, rgba(12, 14, 24, 0.32) 55%, rgba(10, 10, 18, 0.9) 100%);
 }
 
 .showcase-card-top {
