@@ -223,7 +223,6 @@
     enkaAssistMsg: document.getElementById("enka-assist-msg"),
     enkaDirectLink: document.getElementById("enka-direct-link"),
     enkaInlinePaste: document.getElementById("enka-inline-paste"),
-    enkaProxyInput: document.getElementById("enka-proxy-input"),
     heroQuickStats: document.getElementById("hero-quick-stats"),
     heroAvatarCluster: document.getElementById("hero-avatar-cluster"),
     heroCtaLabel: document.getElementById("hero-cta-label"),
@@ -641,7 +640,7 @@
     els.enkaFetchBtn.textContent = "Fetching...";
     els.enkaFetchBtn.disabled = true;
 
-    const customProxy = (els.enkaProxyInput.value || state.proxyPrefix || "").trim();
+    const customProxy = (state.proxyPrefix || "").trim();
     const candidates = [`./api/enka?uid=${cleanUid}`];
     if (customProxy) {
       candidates.push(
@@ -652,12 +651,10 @@
     }
 
     let loaded = false;
-    let lastStatus = 0;
 
     for (const url of candidates) {
       try {
         const res = await fetch(url);
-        lastStatus = res.status;
         if (!res.ok) continue;
         const json = await res.json();
         if (json && json.playerInfo) {
@@ -676,13 +673,10 @@
       state.user.games.genshin.id = cleanUid;
       saveUserData(state.user);
       els.enkaCorsAssist.hidden = false;
-      els.enkaAssistMsg.textContent =
-        lastStatus === 404 && location.hostname.endsWith("github.io")
-          ? `UID ${cleanUid} (${detectGenshinServer(cleanUid)}) ready. GitHub Pages has no backend for /api/enka — deploy this repo on Vercel for automatic UID-only fetch, or click Open Enka JSON and paste below:`
-          : `UID ${cleanUid} (${detectGenshinServer(cleanUid)}) could not be fetched directly (status ${lastStatus || "CORS"}). Click Open Enka JSON and paste below, or paste your Vercel /api/enka?uid= URL:`;
+      els.enkaAssistMsg.textContent = `UID ${cleanUid} (${detectGenshinServer(cleanUid)}) ready — click Open UID Data, copy all, and paste it here to load your full showcase:`;
       renderHeader();
       renderHero();
-      showToast("Use Vercel backend or paste Enka JSON to load builds");
+      showToast("Open UID Data and paste to load your showcase");
     }
 
     els.enkaFetchBtn.textContent = "Lookup UID";
@@ -818,7 +812,6 @@
     els.enkaUidBar.hidden = game.id !== "genshin";
     if (game.id === "genshin") {
       if (userGame.id && !els.enkaUidInput.value) els.enkaUidInput.value = userGame.id;
-      if (state.proxyPrefix && !els.enkaProxyInput.value) els.enkaProxyInput.value = state.proxyPrefix;
     } else {
       els.enkaCorsAssist.hidden = true;
     }
@@ -1440,12 +1433,6 @@
       } catch {
         // Wait until valid JSON finishes pasting
       }
-    });
-
-    els.enkaProxyInput.addEventListener("change", () => {
-      state.proxyPrefix = els.enkaProxyInput.value.trim();
-      saveProxyPrefix(state.proxyPrefix);
-      if (state.proxyPrefix) showToast("Saved custom CORS proxy prefix");
     });
 
     els.stripNextBtn.addEventListener("click", () => {

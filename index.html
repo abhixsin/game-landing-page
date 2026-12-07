@@ -117,18 +117,12 @@
 
                   <div class="enka-cors-assist" id="enka-cors-assist" hidden>
                     <div class="enka-assist-top">
-                      <span id="enka-assist-msg">Enka.Network blocks direct browser requests without a proxy. Open the UID JSON below and paste it to load every stat, weapon &amp; artifact:</span>
+                      <span id="enka-assist-msg">Click Open UID Data, copy all, and paste below to load your full showcase:</span>
                     </div>
                     <div class="enka-assist-actions">
-                      <a class="enka-open-link" id="enka-direct-link" href="#" target="_blank" rel="noopener noreferrer">Open Enka JSON &nearr;</a>
-                      <input type="text" id="enka-inline-paste" placeholder="Paste Enka JSON here (auto-loads)..." aria-label="Paste Enka JSON">
-                      <input type="url" id="enka-proxy-input" placeholder="Optional Worker Proxy URL (e.g. https://enka-proxy.you.workers.dev/?url=)" aria-label="Optional CORS proxy URL">
+                      <a class="enka-open-link" id="enka-direct-link" href="#" target="_blank" rel="noopener noreferrer">Open UID Data &nearr;</a>
+                      <input type="text" id="enka-inline-paste" placeholder="Paste UID JSON here (auto-loads)..." aria-label="Paste Enka JSON">
                     </div>
-                    <details class="worker-snippet-details">
-                      <summary>Why paste? / Enable 1-click UID-only fetch with a free 10-line Cloudflare Worker</summary>
-                      <p>Enka.Network uses its own backend server, while GitHub Pages is static-only so browsers block direct cross-origin requests. Deploy this free Cloudflare Worker once and paste its URL above:</p>
-                      <pre><code>export default { async fetch(req) { const u = new URL(req.url).searchParams.get("url"); const r = await fetch(u, { headers: { "User-Agent": "NexusHub/1.0" } }); return new Response(r.body, { headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" } }); } };</code></pre>
-                    </details>
                   </div>
                 </div>
 

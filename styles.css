@@ -49,6 +49,7 @@ button {
   cursor: pointer;
   border: none;
   background: none;
+  padding: 0;
 }
 
 .app-stage {
@@ -1190,6 +1191,8 @@ body[data-theme="nte"] .dashboard-shell {
   position: relative;
   width: 52px;
   height: 52px;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
   border-radius: 50%;
   padding: 3px;
   background: rgba(255, 255, 255, 0.14);
@@ -1225,7 +1228,7 @@ body[data-theme="nte"] .dashboard-shell {
 
 .squad-group-card {
   width: 100%;
-  background: rgba(28, 9, 12, 0.72);
+  background: color-mix(in srgb, var(--card-dark) 82%, transparent);
   border: 1px solid var(--border-wine);
   border-radius: 26px;
   padding: 14px 8px;
@@ -1260,8 +1263,13 @@ body[data-theme="nte"] .dashboard-shell {
   position: relative;
   width: 42px;
   height: 42px;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  padding: 0;
   border-radius: 50%;
-  overflow: visible;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
 }
 
 .squad-friend-btn img {
@@ -1269,14 +1277,19 @@ body[data-theme="nte"] .dashboard-shell {
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
+  object-position: center top;
+  display: block;
   border: 1px solid var(--border-wine-strong);
 }
 
 .squad-add-mini {
   width: 40px;
   height: 40px;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  padding: 0;
   border-radius: 50%;
-  border: 1px dashed rgba(255, 198, 194, 0.35);
+  border: 1px dashed var(--border-wine-strong);
   color: var(--text-soft);
   display: grid;
   place-items: center;
